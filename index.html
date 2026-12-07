@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="ru" data-theme="space">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Саня — отряды и прокачка</title>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#05070f;--panel:#0c1224e6;--panel2:#151e38;--ink:#eef3ff;--dim:#93a3c7;--line:#2b3d6b;--acc:#7ac943;--acc2:#2f8cff;--on:#06130a;--bad:#ff7b72;--good:#8be56a;
+--sky1:#04050c;--sky2:#0a1230;--planet:#3a6ea8;--glow:#1f7bff;--cloud:#a8bdd8;--g1:#9ccf3a;--g2:#3f7a1c;--g3:#0b1c08;--star:#fff}
+[data-theme=dawn]{--panel:#2b1b3be8;--panel2:#41294f;--ink:#fff2e6;--dim:#d3b2bd;--line:#7a4a6e;--acc:#ffb35c;--acc2:#ff6f91;--on:#2b1200;--bg:#2a1738;--sky1:#2a1b4a;--sky2:#c2607a;--planet:#e8956a;--glow:#ffd08a;--cloud:#ffe2c4;--g1:#d9b44a;--g2:#7a5a2c;--g3:#24150f}
+[data-theme=sakura]{--panel:#fff6f9ee;--panel2:#ffe3ec;--ink:#4a2234;--dim:#91596e;--line:#e59ab5;--acc:#d9487a;--acc2:#8a5fc0;--on:#fff;--bg:#fbd9e5;--bad:#b3261e;--good:#2f7d32;--sky1:#f7c3d6;--sky2:#fdeef3;--planet:#e79ab8;--glow:#fff;--cloud:#fff;--g1:#b9d98a;--g2:#80a86a;--g3:#4d6b46;--star:#d9487a}
+[data-theme=parch]{--panel:#f6e8c6ee;--panel2:#ead6a6;--ink:#3b2a14;--dim:#7b6236;--line:#a98847;--acc:#7a4a12;--acc2:#2f6b5a;--on:#fff6dd;--bg:#e8d4a2;--bad:#a02b16;--good:#3f6b12;--sky1:#d9c190;--sky2:#f3e2b8;--planet:#b9955a;--glow:#fff1c9;--cloud:#f7e9c4;--g1:#a8a455;--g2:#77702f;--g3:#4a421c;--star:#7a4a12}
+[data-theme=mlight]{--panel:#fffffff0;--panel2:#ececec;--ink:#111;--dim:#555;--line:#222;--acc:#111;--acc2:#555;--on:#fff;--bg:#f2f2f2;--bad:#000;--good:#000;--sky1:#d8d8d8;--sky2:#f8f8f8;--planet:#aaa;--glow:#fff;--cloud:#eee;--g1:#999;--g2:#777;--g3:#444;--star:#222}
+[data-theme=mdark]{--panel:#0f0f0fee;--panel2:#1d1d1d;--ink:#f4f4f4;--dim:#a5a5a5;--line:#777;--acc:#f4f4f4;--acc2:#bbb;--on:#000;--bg:#000;--bad:#fff;--good:#fff;--sky1:#000;--sky2:#151515;--planet:#555;--glow:#999;--cloud:#bbb;--g1:#888;--g2:#444;--g3:#0c0c0c}
+[data-theme=blight]{--panel:#fbf6eef0;--panel2:#eee3d3;--ink:#3d2e22;--dim:#7d6853;--line:#a98f73;--acc:#6f4e37;--acc2:#a47551;--on:#fff8ee;--bg:#efe5d6;--bad:#8c2f1b;--good:#4d6128;--sky1:#dccbb2;--sky2:#f6eee2;--planet:#bfa282;--glow:#fff7e8;--cloud:#efe0c9;--g1:#bda27c;--g2:#957652;--g3:#5e4630;--star:#6f4e37}
+[data-theme=bdark]{--panel:#231a14ee;--panel2:#33261d;--ink:#f1e4d2;--dim:#bba48b;--line:#78593f;--acc:#d9b48a;--acc2:#a9744f;--on:#231408;--bg:#17100c;--sky1:#120c09;--sky2:#2a1d15;--planet:#7a5a40;--glow:#c79a6b;--cloud:#d8bd9c;--g1:#9a7a52;--g2:#5a4229;--g3:#140d08;--star:#f1e4d2}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 'Pixelify Sans','Courier New',monospace;min-height:100vh}
+#scene{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;z-index:0}
+#app{position:relative;z-index:1;max-width:620px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 12px 190px}
+h1,h2,h3,.px{overflow-wrap:anywhere;font-family:'Press Start 2P','Pixelify Sans',monospace;line-height:1.5}
+h1{font-size:22px;margin:6px 0}h2{font-size:13px;margin-bottom:10px}h3{font-size:10px;margin:12px 0 6px;color:var(--dim)}
+.hero{padding:10px 4px 26px;text-shadow:2px 2px 0 var(--bg)}.hero p{max-width:28em;font-size:15px}
+.card{background:var(--panel);border:3px solid var(--line);box-shadow:4px 4px 0 #0006;padding:12px;margin-bottom:14px}
+.fade{animation:in .35s ease both}@keyframes in{from{opacity:0;transform:translateY(10px)}}
+button,select,input,.btn{font:inherit;color:var(--ink);background:var(--panel2);border:2px solid var(--line);border-radius:0;min-height:40px;padding:6px 10px;max-width:100%}
+button,.btn{cursor:pointer;box-shadow:inset -2px -2px 0 #0004,inset 2px 2px 0 #fff2;transition:transform .15s,background .2s,filter .2s;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button:active{transform:translate(2px,2px)}button:hover{filter:brightness(1.12)}:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.pri{background:var(--acc);color:var(--on);border-color:var(--acc);font-weight:700}.sm{min-height:34px;padding:2px 8px;font-size:14px}.on{background:var(--acc);color:var(--on);border-color:var(--acc)}
+input,select{width:100%;font-size:16px}label{display:block;font-size:13px;color:var(--dim)}label>input,label>select{margin-top:2px;color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.grow{flex:1;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.ch{flex-direction:column;padding:8px 4px;min-height:128px;font-size:13px;line-height:1.2;text-align:center;position:relative}
+.av{width:56px;height:56px;flex:none;image-rendering:pixelated;border:3px solid var(--el);background:color-mix(in srgb,var(--el) 28%,var(--panel2));display:grid;place-items:center;font:12px 'Press Start 2P',monospace;color:var(--ink);overflow:hidden}
+.av img{width:100%;height:100%;object-fit:cover}.av.s{width:38px;height:38px;border-width:2px;font-size:9px}
+.tag{display:inline-block;border:2px solid var(--line);padding:0 6px;font-size:12px}.dim{color:var(--dim);font-size:14px}.good{color:var(--good)}.bad{color:var(--bad)}
+.big{font:18px 'Press Start 2P',monospace;line-height:1.6}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:4px 2px;border-bottom:2px dotted var(--line);text-align:right}td:first-child,th:first-child{text-align:left}
+.bar{height:10px;background:var(--panel2);margin:2px 0 8px}.bar i{display:block;height:100%;transition:width .6s steps(16)}
+.step{display:flex;gap:6px;align-items:center;border:2px solid var(--line);border-left:8px solid var(--el);background:var(--panel2);padding:5px;margin-bottom:6px;animation:in .3s ease both}
+.flow{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-bottom:10px}.flow span{border:2px solid var(--el);padding:2px 6px;font-size:13px;background:var(--panel2)}
+nav{position:fixed;z-index:5;left:0;right:0;bottom:0;display:flex;background:var(--panel);border-top:3px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+nav button{flex:1;flex-direction:column;gap:2px;font-size:12px;border-color:transparent;background:none;box-shadow:none;min-height:50px}nav button.on{background:var(--acc);color:var(--on)}
+nav svg{width:20px;height:20px;fill:currentColor;shape-rendering:crispEdges}
+#sanya{position:fixed;z-index:6;right:10px;bottom:calc(76px + env(safe-area-inset-bottom));width:64px;height:70px;background:none;border:0;box-shadow:none;padding:0;animation:float 3.2s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+#bubble{position:fixed;z-index:6;right:80px;bottom:calc(92px + env(safe-area-inset-bottom));max-width:min(250px,calc(100vw - 100px));background:var(--panel);border:3px solid var(--acc);padding:6px 10px;font-size:14px;animation:in .3s}
+#sheet{position:fixed;z-index:8;inset:0;background:#0008;display:flex;align-items:flex-end;justify-content:center}#sheet[hidden],#bubble[hidden]{display:none}
+#sheet>div{width:100%;max-width:620px;height:82vh;height:82dvh;background:var(--bg);border:3px solid var(--acc);border-bottom:0;display:flex;flex-direction:column;animation:up .3s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+#chat{flex:1;overflow:auto;padding:10px}.msg{border:2px solid var(--line);background:var(--panel2);padding:8px 10px;margin:0 30px 10px 0;animation:in .3s}.msg.me{margin:0 0 10px 60px;border-color:var(--acc2)}.msg ul{padding-left:18px}.msg li{margin:3px 0}
+#toast{position:fixed;z-index:20;left:50%;top:14px;transform:translateX(-50%);background:var(--acc);color:var(--on);padding:8px 14px;width:max-content;max-width:92vw;animation:in .3s}
+details summary{cursor:pointer;min-height:34px}
+.sw{height:64px;flex-direction:column}.sw b{display:flex;gap:3px}.sw i{width:14px;height:14px;border:1px solid #8888}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+:root[data-theme^=m] :is(#app,#sanya,#chat,#face){filter:grayscale(1)}
+:root[data-theme^=b] :is(.av,#sanya,#face,.bar){filter:sepia(.85) saturate(.7)}
+:root[data-theme^=b] :is(.step,.flow span,.tag,button[style]){border-color:var(--line)!important}
+</style>
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<main id="app"></main>
+<div id="bubble" hidden></div>
+<button id="sanya" data-a="sanya" aria-label="Позвать Саню"></button>
+<nav><button data-a="tab" data-v="chars"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2h4v2h2v4h-2v2H6V8H4V4h2zM3 11h10v2h1v3H2v-3h1z"/></svg>Герои</button><button data-a="tab" data-v="teams"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h5v5H2zM9 2h5v5H9zM2 9h5v5H2zM9 9h5v5H9z"/></svg>Отряды</button><button data-a="tab" data-v="set"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 1h4v3h3v2h2v4h-2v2h-3v3H6v-3H3v-2H1V6h2V4h3zm0 5v4h4V6z" fill-rule="evenodd"/></svg>Настройки</button></nav>
+<div id="sheet" hidden><div role="dialog" aria-label="Саня">
+<div class="row" style="padding:8px 10px;border-bottom:3px solid var(--line)"><span id="face"></span><b class="grow px">Саня</b><button data-a="close" aria-label="Закрыть">✕</button></div>
+<div id="chat" aria-live="polite"></div>
+<div style="padding:8px 10px calc(8px + env(safe-area-inset-bottom));border-top:3px solid var(--line)"><div class="row" style="margin-bottom:6px"><button class="sm" data-a="q" data-v="build">Сборка</button><button class="sm" data-a="q" data-v="rot">Ротация</button><button class="sm" data-a="q" data-v="plan">Что качать?</button><button class="sm" data-a="q" data-v="dmg">Урон</button><button class="sm" data-a="q" data-v="joke">Пошути</button></div><div class="row" style="flex-wrap:nowrap"><input id="ask" placeholder="Имя или вопрос" aria-label="Вопрос Сане"><button class="pri" data-a="send">▶</button></div></div>
+</div></div>
+<script>
+'use strict';
+
+const EL={p:['Пиро','#ff6b4a'],h:['Гидро','#3fb4ff'],a:['Анемо','#5fe0c0'],e:['Электро','#b98bff'],d:['Дендро','#8fd13f'],c:['Крио','#9fe8f5'],g:['Гео','#f2b93b']};
+const WT={s:'Меч',m:'Двуручный',l:'Копьё',b:'Лук',k:'Катализатор'};
+const ROLE={M:'Основной урон',S:'Урон из кармана',B:'Усиление',H:'Лечение',T:'Щит'};
+const ST={hp:'HP',atk:'Сила атаки',def:'Защита',hpp:'HP %',atkp:'Сила атаки %',defp:'Защита %',em:'Мастерство стихий',er:'Восст. энергии %',cr:'Шанс крита %',cd:'Крит. урон %',dmg:'Бонус стих. урона %',phys:'Физ. урон %',heal:'Бонус лечения %'};
+
+/* имя|стихия|оружие|звёзды|роли|скейл|наборы|часы|кубок|корона|ВЭ|навык%|взрыв%|атаки% */
+const RAW=`Альбедо|g|s|5|S|def|husk,golden|defp|dmg|crit|120|1900|660|150
+Эмбер|p|b|4|S|atk|emblem,noblesse|atkp|dmg|crit|160|220|900|250
+Барбара|h|k|4|H|hp|clam,tenacity|hpp|hpp|heal|160|100|150|200
+Беннет|p|s|4|BH|atk|noblesse|er|dmg|heal|200|350|420|220
+Далия|h|s|4|BT|hp|noblesse,tenacity|er|hpp|hpp|180|200|730|150
+Дилюк|p|m|5|M|atk|witch,gladiator|atkp|dmg|crit|130|700|360|520
+Диона|c|b|4|HT|hp|noblesse,tenacity|er|hpp|hpp|180|300|900|150
+Дурин|p|s|5|SB|atk|golden,noblesse|atkp|dmg|crit|150|450|1300|250
+Эола|c|m|5|M|atk|pale,gladiator|atkp|phys|crit|130|600|1700|600
+Фишль|e|b|4|S|atk|golden,thunder|atkp|dmg|crit|110|1500|370|200
+Джинн|a|s|5|HS|atk|vv|atkp|atkp|heal|160|520|750|300
+Кэйа|c|s|4|S|atk|blizzard,emblem|atkp|dmg|crit|160|340|950|300
+Кли|p|k|5|M|atk|witch,wanderer|atkp|dmg|crit|130|450|800|560
+Лиза|e|k|4|S|em|gilded,thunder|em|dmg|crit|140|650|800|250
+Лоэн|c|l|5|M|atk|windsday,marech|atkp|dmg|crit|120|600|900|750
+Мика|c|l|4|BH|hp|noblesse|er|hpp|hpp|180|200|0|200
+Мона|h|k|5|BS|atk|noblesse|er|dmg|crit|180|240|800|200
+Ноэлль|g|m|4|MHT|def|husk|defp|dmg|crit|150|220|150|600
+Прюн|a|k|4|B|atk|celestial,vv|atkp|atkp|cr|170|300|450|200
+Рэйзор|e|m|4|M|atk|pale,gladiator|atkp|phys|crit|130|500|300|550
+Розария|c|l|4|SB|atk|noblesse,blizzard|atkp|dmg|crit|150|420|720|300
+Сахароза|a|k|4|B|em|vv|em|em|em|160|380|370|150
+Варка|a|m|5|M|atk|windsday,vv|atkp|dmg|crit|120|700|700|800
+Венти|a|b|5|SB|em|vv|em|em|em|170|500|900|250
+Бай Чжу|d|k|5|HT|hp|deepwood,tenacity|hpp|hpp|hpp|180|450|500|150
+Бэй Доу|e|m|4|S|atk|emblem|atkp|dmg|crit|170|450|1600|300
+Чун Юнь|c|m|4|SB|atk|noblesse|atkp|dmg|crit|150|480|510|300
+Ка Мин|p|m|4|M|atk|marech,witch|atkp|dmg|crit|150|500|700|600
+Гань Юй|c|b|5|MS|atk|wanderer,blizzard|atkp|dmg|crit|130|450|1900|600
+Ху Тао|p|l|5|M|hp|witch,shimenawa|hpp|dmg|crit|100|150|600|650
+Кэ Цин|e|s|5|M|atk|thunder,gilded|atkp|dmg|crit|120|550|1000|500
+Лань Янь|a|k|4|BT|atk|vv|atkp|atkp|atkp|160|350|450|200
+Нин Гуан|g|k|4|M|atk|archaic,emblem|atkp|dmg|crit|150|480|1800|350
+Ци Ци|c|s|5|H|atk|clam,noblesse|er|atkp|heal|150|600|500|250
+Шэнь Хэ|c|l|5|B|atk|noblesse|atkp|atkp|atkp|160|400|400|200
+Сян Лин|p|l|4|S|atk|emblem|er|dmg|crit|200|450|1900|250
+Сянь Юнь|a|k|5|BH|atk|vv|atkp|atkp|atkp|170|600|400|200
+Сяо|a|l|5|M|atk|vermillion,gladiator|atkp|dmg|crit|130|700|200|750
+Син Цю|h|s|4|S|atk|emblem|atkp|dmg|crit|190|650|1800|250
+Синь Янь|p|m|4|T|def|noblesse,pale|defp|dmg|crit|150|400|600|300
+Янь Фэй|p|k|4|M|atk|witch,wanderer|atkp|dmg|crit|130|400|450|500
+Яо Яо|d|l|4|H|hp|deepwood|hpp|hpp|heal|160|450|450|150
+Е Лань|h|b|5|S|hp|emblem|hpp|dmg|crit|170|600|1300|300
+Юнь Цзинь|g|l|4|B|def|husk,noblesse|er|defp|defp|220|450|450|150
+Чжун Ли|g|l|5|TB|hp|tenacity,archaic|hpp|hpp|hpp|130|300|900|200
+Цзы Бай|g|s|5|M|def|windsday,husk|defp|dmg|crit|120|800|900|750
+Итто|g|m|5|M|def|husk|defp|dmg|crit|130|350|0|900
+Тиори|g|s|5|S|def|golden,husk|defp|dmg|crit|130|1700|620|200
+Горо|g|b|4|B|def|noblesse,husk|er|defp|defp|200|200|700|150
+Кадзуха|a|s|5|BS|em|vv|em|em|em|160|500|700|150
+Аяка|c|s|5|M|atk|blizzard|atkp|dmg|crit|135|500|2300|400
+Аято|h|s|5|MS|atk|heart_depth,emblem|atkp|dmg|crit|130|900|1100|400
+Кирара|d|s|4|T|hp|tenacity,instructor|hpp|hpp|hpp|150|300|700|150
+Сара|e|b|4|B|atk|noblesse|er|dmg|crit|180|230|700|150
+Синобу|e|s|4|H|em|gilded,thunder|em|em|em|130|500|200|200
+Райдэн|e|l|5|M|atk|emblem|er|dmg|crit|220|650|2400|300
+Кокоми|h|k|5|H|hp|clam,tenacity|hpp|dmg|heal|150|550|300|400
+Саю|a|m|4|H|em|vv|er|em|em|180|450|300|200
+Хэйдзо|a|k|4|M|atk|vv|atkp|dmg|crit|130|700|650|400
+Тома|p|l|4|T|hp|instructor,emblem|er|hpp|hpp|200|300|450|200
+Яэ Мико|e|k|5|S|atk|golden,gilded|atkp|dmg|crit|125|1800|1300|250
+Ёимия|p|b|5|M|atk|shimenawa,witch|atkp|dmg|crit|120|200|800|750
+Мидзуки|a|k|5|MB|em|vv,gilded|em|em|em|130|900|600|200
+Аль-Хайтам|d|s|5|M|em|gilded,deepwood|em|dmg|crit|130|900|850|550
+Кандакия|h|l|4|B|hp|noblesse|er|hpp|hpp|180|250|450|200
+Коллеи|d|b|4|S|atk|deepwood,instructor|er|dmg|crit|180|500|800|150
+Сайно|e|l|5|M|em|thunder,gilded|em|dmg|crit|135|450|300|900
+Дэхья|p|m|5|S|hp|emblem,tenacity|hpp|dmg|crit|150|700|700|250
+Дори|e|m|4|H|hp|noblesse,tenacity|er|hpp|heal|200|300|500|200
+Фарузан|a|b|4|B|atk|vv,noblesse|er|dmg|crit|240|300|700|150
+Кавех|d|m|4|M|em|gilded|em|em|em|150|350|300|450
+Лайла|c|s|4|T|hp|tenacity,noblesse|hpp|hpp|hpp|150|500|400|150
+Нахида|d|k|5|SB|em|deepwood,gilded|em|dmg|crit|120|1600|800|300
+Нилу|h|s|5|SB|hp|tenacity,gilded|hpp|hpp|hpp|130|300|200|150
+Сетос|e|b|4|M|em|gilded,wanderer|em|dmg|crit|130|300|450|600
+Тигнари|d|b|5|M|atk|deepwood,wanderer|em|dmg|crit|130|400|800|600
+Странник|a|k|5|M|atk|desert,shimenawa|atkp|dmg|crit|130|300|750|750
+Шарлотта|c|k|4|H|atk|noblesse|er|atkp|heal|200|600|400|200
+Шеврёз|p|l|4|BH|hp|noblesse|er|hpp|hpp|170|400|600|200
+Клоринда|e|s|5|M|atk|whimsy,thunder|atkp|dmg|crit|120|800|500|800
+Эмилия|d|l|5|S|atk|unfinished,golden|atkp|dmg|crit|130|1500|700|200
+Эскофье|c|l|5|HSB|atk|golden,noblesse|atkp|dmg|crit|140|1200|1100|250
+Фремине|c|m|4|M|atk|pale,blizzard|atkp|phys|crit|130|800|600|400
+Фурина|h|s|5|SB|hp|golden|hpp|hpp|crit|180|1500|450|200
+Линетт|a|s|4|BS|atk|vv|er|dmg|crit|170|400|700|200
+Лини|p|b|5|M|atk|marech,witch|atkp|dmg|crit|130|600|900|650
+Навия|g|m|5|M|atk|whimsy,golden|atkp|dmg|crit|130|900|700|350
+Нёвиллет|h|k|5|M|hp|marech|hpp|dmg|crit|130|300|550|1100
+Сиджвин|h|b|5|HB|hp|song,clam|hpp|hpp|hpp|160|500|600|150
+Ризли|c|k|5|M|atk|marech,disench|atkp|dmg|crit|115|250|450|850
+Часка|a|b|5|M|atk|obsidian|atkp|atkp|crit|110|900|700|750
+Ситлали|c|k|5|BT|em|scroll|em|em|em|140|600|900|150
+Иансан|e|l|4|B|atk|scroll,noblesse|er|atkp|atkp|190|250|450|150
+Ифа|a|k|4|H|em|vv|em|em|em|150|400|450|200
+Качина|g|l|4|SB|def|scroll,husk|defp|dmg|crit|150|900|600|150
+Кинич|d|m|5|M|atk|obsidian|atkp|dmg|crit|130|900|1300|400
+Мавуика|p|m|5|MS|atk|obsidian,scroll|atkp|dmg|crit|100|500|1500|850
+Муалани|h|k|5|M|hp|obsidian|hpp|dmg|crit|110|1100|800|200
+Оророн|e|b|4|SB|atk|scroll|atkp|dmg|crit|150|500|700|150
+Вареса|e|k|5|M|atk|obsidian,longnight|atkp|dmg|crit|130|500|900|850
+Шилонен|g|s|5|BH|def|scroll|defp|defp|heal|150|400|400|200
+Айно|h|m|4|S|em|silken,instructor|er|em|crit|180|350|900|200
+Коломбина|h|k|5|BS|hp|silken,nightsky|hpp|hpp|crit|160|1200|900|250
+Флинс|e|l|5|M|atk|nightsky,gilded|atkp|atkp|crit|130|800|1300|600
+Иллуги|g|l|4|B|em|silken,instructor|em|em|em|170|300|600|150
+Инеффа|e|l|5|STB|atk|golden,silken|atkp|atkp|crit|130|1100|900|200
+Ягода|a|b|4|H|atk|vv|er|atkp|heal|170|400|500|200
+Лаума|d|k|5|BS|em|silken,deepwood|em|em|em|150|1000|800|200
+Линнея|g|b|5|SHB|def|nightsky,husk|defp|dmg|crit|150|1300|700|200
+Нефер|d|k|5|M|em|nightsky|em|em|crit|120|900|700|750
+Алёша|e|l|4|HSB|atk|noblesse,furnace|er|atkp|atkp|170|450|500|150
+Арлекино|p|l|5|M|atk|bond,gladiator|atkp|dmg|crit|100|200|700|950
+Митя|e|k|5|MS|em|gilded,disench|em|em|crit|140|900|900|500
+Одетта|c|s|5|SB|atk|furnace,disench|atkp|dmg|crit|130|1300|800|300
+Сандроне|c|m|5|M|atk|disench,gilded|atkp|dmg|crit|130|900|1100|700
+Тарталья|h|b|5|M|atk|heart_depth,nymph|atkp|dmg|crit|120|700|900|750
+Валерий|e|s|4|BT|atk|windsday,noblesse|atkp|atkp|atkp|170|350|500|200
+Весна|a|s|5|M|atk|scarlet,vv|atkp|atkp|crit|112|900|700|800
+Водяница|h|k|5|HB|hp|tenacity,song|hpp|hpp|hpp|140|350|450|150
+Элой|c|b|5|S|atk|blizzard,emblem|atkp|dmg|crit|150|500|1200|400
+Николь|p|k|5|BTS|atk|celestial,noblesse|er|atkp|atkp|160|450|700|200
+Скирк|c|s|5|M|atk|finale,marech|atkp|dmg|crit|100|200|900|950
+Путешественник (Анемо)|a|s|5|BS|atk|vv|er|dmg|crit|160|350|450|250
+Путешественник (Гео)|g|s|5|S|atk|archaic,noblesse|atkp|dmg|crit|160|350|700|250
+Путешественник (Электро)|e|s|5|B|atk|emblem,noblesse|er|dmg|crit|200|300|500|250
+Путешественник (Дендро)|d|s|5|S|em|deepwood,gilded|em|em|crit|170|450|850|250
+Путешественник (Гидро)|h|s|5|S|hp|emblem,noblesse|hpp|dmg|crit|160|500|600|250
+Путешественник (Пиро)|p|s|5|SB|atk|scroll,noblesse|em|dmg|crit|160|500|600|250
+Путешественник (Крио)|c|s|5|SB|atk|tenacity,noblesse|atkp|atkp|crit|100|500|600|300
+Анастасия|c|b|5|M|atk|disench,gladiator|atkp|dmg|crit|130|800|1200|700
+Даника|e|m|5|BT|atk|noblesse,furnace|atkp|atkp|atkp|160|350|500|200`;
+const SOON=['Анастасия','Даника'];
+const NEWK=['Лоэн','Прюн','Дурин','Варка','Цзы Бай','Коломбина','Флинс','Иллуги','Инеффа','Ягода','Лаума','Линнея','Нефер','Алёша','Митя','Одетта','Сандроне','Валерий','Весна','Водяница','Николь','Анастасия','Даника','Путешественник (Крио)'];
+
+/* набор: [название, бонус 2 частей, бонус 4 частей на себя, бонус отряду] */
+const SETS={
+gladiator:['Конец гладиатора',{atkp:18},{na:30}],wanderer:['Странствующий ансамбль',{em:80},{na:30}],
+noblesse:['Церемония древней знати',{burst:20},{},{atkp:20,on:'Q',dur:12}],vv:['Изумрудная тень',{adm:15},{},{shred:40,on:'E',dur:10}],
+witch:['Горящая алая ведьма',{pdm:15},{dmg:15,react:15}],emblem:['Эмблема рассечённой судьбы',{er:20},{burst:45}],
+tenacity:['Стойкость Миллелита',{hpp:20},{},{atkp:20,on:'E',dur:18}],golden:['Золотая труппа',{skill:20},{skill:50}],
+gilded:['Воспоминания о позолоченных снах',{em:80},{em:100,atkp:14}],deepwood:['Воспоминания дремучего леса',{ddm:15},{},{shred:30,el:'d',on:'E',dur:12}],
+marech:['Охотник Маршоссе',{na:15},{cr:36}],obsidian:['Кодекс обсидиана',{dmg:15},{cr:40}],
+scroll:['Свиток героя сожжённого города',{},{},{dmg:40,on:'E',dur:15}],instructor:['Инструктор (4★)',{em:80},{},{em:120,on:'E',dur:8}],
+husk:['Кокон сладких грёз',{defp:30},{defp:24,dmg:24}],blizzard:['Заблудший в метели',{cdm:15},{cr:30}],
+pale:['Бледный огонь',{phys:25},{phys:25,atkp:18}],thunder:['Громогласный рёв ярости',{edm:15},{react:40}],
+clam:['Моллюск морских красок',{heal:15},{}],heart_depth:['Сердце глубин',{hdm:15},{na:30}],
+archaic:['Архаичный камень',{gdm:15},{},{dmg:35,el:'g',on:'E',dur:10}],shimenawa:['Воспоминания Симэнавы',{atkp:18},{na:50}],
+vermillion:['Киноварное загробье',{atkp:18},{atkp:48}],desert:['Хроники Павильона пустыни',{adm:15},{na:40}],unfinished:['Незаконченная грёза',{atkp:18},{dmg:50}],
+nymph:['Грёзы нимфы',{hdm:15},{atkp:25,dmg:15}],whimsy:['Фрагмент гармонической фантазии',{atkp:18},{dmg:54}],
+song:['Песнь былых дней',{heal:15},{},{dmg:15,on:'E',dur:10}],longnight:['Клятва долгой ночи',{dmg:25},{dmg:35}],
+bond:['Фрагмент долга жизни',{atkp:18},{dmg:36}],finale:['Финал глубоких галерей',{cdm:15},{na:50}],
+nightsky:['Ночь открытия неба',{em:80},{cr:30}],silken:['Серенада шёлковой луны',{er:20},{},{em:90,on:'E',dur:8}],
+disench:['Застывшее в тени разочарование',{atkp:18},{cr:16,react:40}],scarlet:['Багряное доказательство',{atkp:18},{cr:16,react:40}],
+furnace:['Сердце горна',{atkp:18},{atkp:12},{react:50,on:'E',dur:12}],celestial:['Дар небес',{atkp:18},{},{dmg:40,on:'E',dur:15}],
+windsday:['День восходящих ветров',{atkp:18},{atkp:25,cr:20}],other:['Другой набор',{},{}]};
+
+/* усиления от талантов (упрощённо, созвездие 0) */
+const KIT={
+'Беннет':{on:'Q',dur:12,atkBase:100},'Сара':{on:'E',dur:6,atkBase:75},'Кадзуха':{on:'E',dur:8,emDmg:.04},'Сахароза':{on:'E',dur:8,em:200},
+'Фурина':{on:'Q',dur:18,dmg:60},'Мона':{on:'Q',dur:5,dmg:55},'Шилонен':{on:'E',dur:15,shred:36},'Ситлали':{on:'E',dur:15,shred:20},
+'Чжун Ли':{on:'E',dur:20,shred:20},'Шеврёз':{on:'E',dur:12,atkp:40,shred:20},'Сянь Юнь':{on:'Q',dur:16,plunge:15},'Иансан':{on:'Q',dur:12,atk:600},
+'Фарузан':{on:'Q',dur:12,dmg:35,el:'a',shred:30},'Горо':{on:'E',dur:10,dmg:15,el:'g'},'Юнь Цзинь':{on:'Q',dur:12,na:35},'Шэнь Хэ':{on:'E',dur:10,dmg:30,el:'c'},
+'Эскофье':{on:'E',dur:20,shred:35},'Нахида':{on:'Q',dur:15,em:180},'Венти':{on:'Q',dur:8,shred:10},'Мика':{on:'E',dur:12,atkp:10},
+'Николь':{on:'E',dur:15,atkp:35},'Дурин':{on:'Q',dur:18,shred:20},'Алёша':{on:'E',dur:12,react:20},'Одетта':{on:'E',dur:20,react:40},
+'Яэ Мико':{on:'E',dur:14,react:25},'Валерий':{on:'E',dur:15,dmg:25,el:'e'},'Коломбина':{on:'E',dur:18,react:35},'Лаума':{on:'E',dur:12,react:35,shred:20},
+'Инеффа':{on:'Q',dur:15,em:100},'Линнея':{on:'E',dur:18,react:20},'Иллуги':{on:'Q',dur:15,react:20,em:80},'Водяница':{on:'E',dur:15,atkp:20,shred:15},
+'Прюн':{on:'E',dur:12,atkp:20},'Кандакия':{on:'Q',dur:9,dmg:20},'Путешественник (Крио)':{on:'E',dur:12,react:20},'Даника':{on:'E',dur:12,react:20}};
+
+/* оружие: тип|название|звёзды|базовая атака 90|доп.стат|значение|пассивка (стат:число) */
+const WRAW=`s|Рассекающий туман|5|674|cd|44.1|dmg:28
+s|Меч Сокола|5|674|phys|41.3|atkp:20
+s|Нефритовый резак|5|542|cr|44.1|atkp:18
+s|Клятва свободы|5|608|em|198|dmg:10,atkp:20
+s|Великолепие тихих вод|5|542|cd|88.2|skill:24,hpp:14
+s|Отпущение грехов|5|674|cd|44.1|dmg:30
+s|Покоритель вершин|5|608|atkp|49.6|atkp:20
+s|Лазурное сияние (Azurelight)|5|674|cr|22.1|atkp:24,cd:40
+s|Beyond the Chrysalis (Весна)|5|674|cd|44.1|react:30,atkp:12
+s|Whitelake Frostfeather|5|608|cr|33.1|cd:30
+s|Меч Фавония|4|454|er|61.3|
+s|Церемониальный меч|4|454|er|61.3|
+s|Чёрный меч|4|510|cr|27.6|na:20
+s|Рык льва|4|510|atkp|41.3|dmg:18
+s|Эпитафия «Финал глубин»|4|565|atkp|27.6|atkp:12
+s|Вестник зари (3★)|3|401|cd|46.9|
+s|Exaiphanes Blade|4|510|atkp|41.3|atkp:12
+m|Волчья погибель|5|608|atkp|49.6|atkp:50
+m|Краснорогий камнеруб|5|542|cd|88.2|defp:28,na:25
+m|Маяк тростникового моря|5|608|cr|33.1|atkp:30
+m|Приговор (Verdict)|5|674|cr|22.1|atkp:20,skill:18
+m|Тысяча пылающих солнц|5|741|cr|11|cd:25,atkp:35
+m|A Teaspoon of Transcendence|5|674|cd|44.1|atkp:20,react:25
+m|Некованый|5|608|atkp|49.6|atkp:20
+m|Змеиный хребет|4|510|cr|27.6|dmg:30
+m|Дождерез|4|510|em|165|dmg:36
+m|Церемониальный двуручник|4|565|er|30.6|
+m|Меч-прототип Архаичный|4|565|atkp|27.6|na:20
+m|Двуручник Фавония|4|454|er|61.3|
+m|Tidal Shadow|4|510|atkp|41.3|atkp:36
+l|Посох Хомы|5|608|cd|66.2|atkp:14
+l|Покоритель вихря|5|608|atkp|49.6|atkp:20
+l|Сияющий жнец|5|565|em|265|atkp:20
+l|Посох алых песков|5|542|cr|44.1|atkp:20
+l|Подобие алой луны|5|674|cr|22.1|dmg:30
+l|Нефритовый крылатый коршун|5|674|cr|22.1|atkp:22,dmg:12
+l|Симфонист ароматов|5|608|cd|66.2|atkp:24
+l|Disaster and Remorse|5|674|cd|44.1|dmg:32,atkp:12
+l|«Улов»|4|510|er|45.9|burst:32,cr:6
+l|Копьё Фавония|4|565|er|30.6|
+l|Смертельный бой|4|454|cr|36.8|atkp:16
+l|Баллада фьордов|4|510|atkp|41.3|
+l|Чёрная кисть (3★)|3|354|cr|23.4|na:40
+b|Полярная звезда|5|608|cr|33.1|skill:12,atkp:30
+b|Громовой пульс|5|608|cd|66.2|atkp:20,na:30
+b|Лук Амоса|5|608|atkp|49.6|na:40
+b|Аква симулякр|5|542|cd|88.2|hpp:16,dmg:20
+b|Элегия погибели|5|608|er|55.1|em:60,atkp:20
+b|Охотничья тропа|5|542|cr|44.1|dmg:12
+b|Silver Light|5|542|cd|88.2|atkp:20
+b|Боевой лук Фавония|4|454|er|61.3|
+b|Церемониальный лук|4|565|er|30.6|
+b|Полумесяц Прототип|4|510|atkp|41.3|atkp:36
+b|Ржавый лук|4|510|atkp|41.3|na:40,dmg:10
+b|Рогатка (3★)|3|354|cr|31.2|na:36
+k|Молитва святым ветрам|5|608|cr|33.1|dmg:32
+k|Память о пыли|5|608|atkp|49.6|atkp:20
+k|Тысяча парящих снов|5|542|em|265|em:32,dmg:10
+k|Вечное лунное сияние|5|608|hpp|49.6|na:20
+k|Истина кагуры|5|608|cd|66.2|skill:36,dmg:12
+k|Реликварий истины|5|542|cd|88.2|em:80,cd:20
+k|Starsealed Edict (Митя)|5|608|cd|66.2|em:80,cd:20
+k|Hymn of the Maelstrom|5|542|hpp|66.2|hpp:16,heal:10
+k|Эпос о драконоборцах (3★)|3|401|hpp|35.2|
+k|Церемониальные фрагменты|4|454|em|221|
+k|Кодекс Фавония|4|510|er|45.9|
+k|Янтарный прототип|4|510|hpp|41.3|
+k|Странствующая вечерняя звезда|4|510|em|165|atkp:10
+k|Песнь странника|4|510|cd|55.1|dmg:30
+k|Солнечный жемчуг|4|510|cr|27.6|na:20,skill:20
+k|Winter's Heavy Heart|4|510|em|165|dmg:20`;
+
+/* оружие, цифры которого не проверены */
+const WEST=['Beyond the Chrysalis (Весна)','Whitelake Frostfeather','Exaiphanes Blade','A Teaspoon of Transcendence','Tidal Shadow','Disaster and Remorse','Silver Light','Starsealed Edict (Митя)','Hymn of the Maelstrom',"Winter's Heavy Heart",'Реликварий истины','Симфонист ароматов'];
+/* популярные отряды (гайды 7.2, декабрь 2026) */
+const META=[['Мавуика','Ситлали','Шилонен','Беннет'],['Мавуика','Иансан','Оророн','Шеврёз'],['Скирк','Эскофье','Фурина','Водяница'],['Нёвиллет','Фурина','Кадзуха','Шилонен'],['Флинс','Инеффа','Коломбина','Сахароза'],['Цзы Бай','Коломбина','Линнея','Иллуги'],['Нефер','Коломбина','Лаума','Нилу'],['Весна','Одетта','Водяница','Фарузан'],['Сандроне','Яэ Мико','Эскофье','Николь'],['Митя','Одетта','Валерий','Сахароза'],['Варка','Прюн','Дурин','Николь'],['Арлекино','Беннет','Син Цю','Чжун Ли'],['Ху Тао','Син Цю','Е Лань','Чжун Ли'],['Райдэн','Сян Лин','Син Цю','Беннет'],['Аяка','Шэнь Хэ','Кадзуха','Кокоми'],['Нилу','Нахида','Кокоми','Яо Яо'],['Кэ Цин','Фишль','Нахида','Чжун Ли'],['Эмбер','Кэйа','Лиза','Барбара']];
+
+/* ---------- модель персонажей ---------- */
+const parseChar=l=>{const [name,el,w,star,roles,sc,sets,sands,gob,circ,er,sk,bu,na]=l.split('|');return{name,el,w,star:+star,roles,sc,sets:sets.split(','),sands,gob,circ,er:+er,sk:+sk,bu:+bu,na:+na}};
+const CHARS=RAW.split('\n').map(parseChar);
+const WEAPONS=WRAW.split('\n').map(l=>{const [t,name,star,atk,sub,val,p]=l.split('|');const pas={};(p||'').split(',').filter(Boolean).forEach(x=>{const [k,v]=x.split(':');pas[k]=+v});return{t,name,star:+star,atk:+atk,sub,val:+val,pas}});
+const SLOTS=[['flower','Цветок',['hp']],['plume','Перо',['atk']],['sands','Часы',['atkp','hpp','defp','em','er']],['goblet','Кубок',['dmg','phys','atkp','hpp','defp','em']],['circlet','Корона',['cr','cd','atkp','hpp','defp','em','heal']]];
+const MAIN={hp:4780,atk:311,hpp:46.6,atkp:46.6,defp:58.3,em:187,er:51.8,cr:31.1,cd:62.2,dmg:46.6,phys:58.3,heal:35.9};
+const SUBS=['cr','cd','atkp','hpp','defp','em','er','atk','hp','def'];
+const TAL=[.59,.63,.68,.74,.78,.83,.89,.94,1,1.06,1.12,1.18,1.25];
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,+v||0));
+let CUSTOM=[];
+const info=n=>CHARS.find(c=>c.name===n)||CUSTOM.find(c=>c.name===n);
+const mainVal=a=>{const m=MAIN[a.main]||0;return a.star==5?m*(.15+.85*clamp(a.lvl,0,20)/20):m*.75*(.2+.8*clamp(a.lvl,0,16)/16)};
+const recMain=(c,slot)=>{if(slot==='flower')return'hp';if(slot==='plume')return'atk';let k=slot==='sands'?c.sands:slot==='goblet'?c.gob:c.circ;return k==='crit'?'cr':k};
+function newBuild(name){const c=info(name),w=WEAPONS.find(w=>w.t===c.w&&w.star===4)||WEAPONS.find(w=>w.t===c.w);
+ return{name,lvl:80,asc:5,cons:0,tn:6,te:6,tq:6,weapon:{name:w.name,lvl:80,asc:5,ref:1,atk:w.atk,val:w.val,sub:w.sub},
+ arts:SLOTS.map(([s])=>({star:5,lvl:16,set:c.sets[0],main:recMain(c,s),subs:[['cr',0],['cd',0],['atkp',0],['er',0]]})),manual:false,final:{}}}
+function setCounts(b){const n={};b.arts.forEach(a=>{if(a)n[a.set]=(n[a.set]||0)+1});return n}
+const add=(t,o,k=1)=>{for(const x in o)if(typeof o[x]==='number')t[x]=(t[x]||0)+o[x]*k};
+
+function stats(b){
+ const c=info(b.name),f=.09+.91*(clamp(b.lvl,1,100)-1)/89,five=c.star==5;
+ const w=b.weapon,wd=WEAPONS.find(x=>x.name===w.name&&x.t===c.w),wf=.1+.9*(clamp(w.lvl,1,90)-1)/89;
+ const base={atk:(five?320:230)*f+w.atk*wf,hp:(five?12900:11000)*f,def:(five?750:680)*f};
+ const s={atkp:0,hpp:0,defp:0,atk:0,hp:0,def:0,em:0,er:100,cr:5,cd:50,dmg:0,phys:0,heal:0,skill:0,burst:0,na:0,react:0};
+ const asc=clamp(b.asc,0,6),ak=[0,0,.25,.5,.5,.75,1][asc];
+ if(c.circ==='crit'||c.circ==='cr')s.cd+=five?38.4*ak:0;
+ if(!five||c.circ!=='crit')add(s,c.sc==='em'?{em:96}:c.sc==='hp'?{hpp:24}:c.sc==='def'?{defp:30}:{atkp:24},ak);
+ s[w.sub]=(s[w.sub]||0)+w.val*(.25+.75*(clamp(w.lvl,1,90)-1)/89);
+ if(wd)add(s,wd.pas,1+.25*(clamp(w.ref,1,5)-1));
+ b.arts.forEach((a,i)=>{if(!a)return;s[a.main]=(s[a.main]||0)+mainVal(a);a.subs.forEach(([k,v])=>{if(k)s[k]=(s[k]||0)+(+v||0)})});
+ for(const [k,n] of Object.entries(setCounts(b))){const d=SETS[k];if(!d)continue;
+  if(n>=2){const two={...d[1]};for(const x of ['adm','pdm','ddm','edm','hdm','gdm','cdm'])if(two[x]){if(x[0]===c.el)two.dmg=two[x];delete two[x]}add(s,two)}
+  if(n>=4)add(s,d[2])}
+ const out={...s,atk:base.atk*(1+s.atkp/100)+s.atk,hp:base.hp*(1+s.hpp/100)+s.hp,def:base.def*(1+s.defp/100)+s.def,baseAtk:base.atk,baseHp:base.hp,baseDef:base.def};
+ if(b.manual)for(const k of ['atk','hp','def','em','er','cr','cd','dmg'])if(b.final[k]!==''&&b.final[k]!=null&&!isNaN(b.final[k]))out[k]=+b.final[k];
+ return out}
+
+/* ---------- отряд, баффы, урон ---------- */
+const ACT={E:['Навык',1.2],Q:['Взрыв',1.8],N:['Серия атак',3]};
+const LUNAR=['Флинс','Инеффа','Коломбина','Лаума','Нефер','Айно','Цзы Бай','Линнея','Иллуги','Ягода'];
+const STELLAR=['Сандроне','Одетта','Весна','Митя','Алёша','Валерий','Путешественник (Крио)','Анастасия','Даника'];
+function reactions(builds){
+ const els=new Set(builds.map(b=>info(b.name).el)),has=(...a)=>a.every(x=>els.has(x)),names=builds.map(b=>b.name),r=[];
+ const st=names.some(n=>STELLAR.includes(n)),lu=names.some(n=>LUNAR.includes(n));
+ const push=(name,trig,coef,hits,why)=>r.push({name,trig,coef,hits,why});
+ if(st&&has('c','e'))push('Звёздный проводник','ce',2.2,10,'Крио и Электро вместе с персонажем Снежной дают звёздную реакцию вместо обычного Сверхпроводника.');
+ else if(has('c','e'))push('Сверхпроводник','ce',1.5,6,'Снижает физическое сопротивление врагов.');
+ if(st&&has('c','a'))push('Звёздное рассеивание','a',2,10,'Анемо по Крио даёт звёздную версию Рассеивания.');
+ else if(els.has('a')&&['p','h','e','c'].some(x=>els.has(x)))push('Рассеивание','a',.6,8,'Анемо разносит стихию по врагам.');
+ if(lu&&has('h','e'))push('Лунный заряд','he',2.4,10,'Гидро и Электро с персонажем Нод-Края дают лунную реакцию.');
+ else if(has('h','e'))push('Заряжен','he',1.2,8,'Урон по группе врагов со временем.');
+ if(has('h','d')){if(els.has('e'))push('Вегетация','e',3,10,'Электро взрывает бутоны. Решает Мастерство стихий у Электро.');else if(els.has('p'))push('Бурный росток','p',3,8,'Пиро взрывает бутоны.');else push(lu?'Лунное цветение':'Цветение','h',2,8,'Гидро и Дендро создают дендроядра.')}
+ if(has('h','g')&&lu)push('Лунная кристаллизация','g',2,10,'Гидро и Гео с персонажем Нод-Края дают лунную реакцию.');
+ if(has('p','e'))push('Перегрузка','pe',2.75,6,'Взрывы. Отбрасывают лёгких врагов.');
+ if(has('p','d')&&!els.has('h'))push('Горение','p',.25,20,'Урон со временем.');
+ return r}
+function ampFor(c,els,em){const amp=(m,part)=>1+part*(m*(1+2.78*em/(em+1400))-1);
+ if(c.el==='p'&&els.has('h'))return[amp(1.5,.6),'Пар'];if(c.el==='p'&&els.has('c'))return[amp(2,.5),'Таяние'];
+ if(c.el==='h'&&els.has('p'))return[amp(2,.45),'Пар'];if(c.el==='c'&&els.has('p'))return[amp(1.5,.55),'Таяние'];
+ if(c.el==='e'&&els.has('d')&&!els.has('h'))return[1+.22*(1+5*em/(em+1200))/1.5,'Стимуляция'];
+ if(c.el==='d'&&els.has('e')&&!els.has('h'))return[1+.24*(1+5*em/(em+1200))/1.5,'Разрастание'];
+ return[1,'']}
+function resonance(builds){const n={};builds.forEach(b=>{const e=info(b.name).el;n[e]=(n[e]||0)+1});const r=[],t={};
+ if(n.p>=2){r.push('Пиро: +25% силы атаки');t.atkp=25}if(n.h>=2){r.push('Гидро: +25% HP');t.hpp=25}
+ if(n.c>=2){r.push('Крио: +15% шанса крита по замороженным и Крио-целям');t.cr=15}if(n.g>=2){r.push('Гео: +15% урона под щитом');t.dmg=15}
+ if(n.d>=2){r.push('Дендро: +80 мастерства стихий');t.em=80}if(n.e>=2)r.push('Электро: больше энергии');if(n.a>=2)r.push('Анемо: быстрее откаты');
+ return{list:r,stats:t}}
+function teamBuffs(b,s){const out=[],k=KIT[b.name],c=info(b.name);
+ if(k){const x={src:b.name,on:k.on,dur:k.dur,el:k.el};
+  if(k.atkBase)x.atk=s.baseAtk*k.atkBase/100;if(k.emDmg)x.dmg=s.em*k.emDmg;
+  for(const f of ['atkp','dmg','shred','em','react','na','atk'])if(k[f])x[f]=(x[f]||0)+k[f];if(k.plunge)x.na=k.plunge;
+  if(b.name==='Кадзуха')x.not='gda'; out.push(x)}
+ for(const [id,n] of Object.entries(setCounts(b))){const t=SETS[id]&&SETS[id][3];if(n>=4&&t)out.push({...t,src:b.name,set:id})}
+ return out}
+function defaultRotationBlock(i,b,carry){const c=info(b.name);
+ if(i===carry)return[[i,'E'],[i,'Q'],[i,'N'],[i,'N'],[i,'N']];
+ if(c.bu===0)return[[i,'E']];
+ if(b.name==='Беннет')return[[i,'Q'],[i,'E']];
+ return[[i,'E'],[i,'Q']]}
+
+function simulate(builds,rot,opt={}){
+ const res=reactions(builds),reso=resonance(builds),els=new Set(builds.map(b=>info(b.name).el));
+ const S=builds.map(stats),allB=builds.map((b,i)=>teamBuffs(b,S[i]));
+ const used=new Set(rot.map(([i,a])=>i+a));
+ const every=[];allB.forEach((l,i)=>l.forEach(x=>{if(used.has(i+x.on))every.push(x)}));
+ let t=0;const active=[],steps=[],byChar=builds.map(()=>0),warn=new Set();
+ const foeRes=opt.res??10,foeLvl=opt.lvl??100;
+ rot.forEach(([i,a])=>{
+  const b=builds[i];if(!b)return;const c=info(b.name),s=S[i];
+  const mine=allB[i].filter(x=>x.on===a);mine.forEach(x=>active.push({...x,from:t,to:t+x.dur,owner:i}));
+  const onField=c.roles.includes('M')||a==='N';
+  const pool=onField?active.filter(x=>x.to>t):every;
+  const m={atk:0,atkp:0,dmg:0,shred:0,em:0,react:0,na:0},seen=new Set();
+  pool.forEach(x=>{if(x.el&&x.el!==c.el)return;if(x.not&&x.not.includes(c.el))return;const key=x.set||x.src;if(seen.has(key))return;seen.add(key);add(m,{atk:x.atk||0,atkp:x.atkp||0,dmg:x.dmg||0,shred:x.shred||0,em:x.em||0,react:x.react||0,na:x.na||0})});
+  const atk=s.atk+s.baseAtk*(m.atkp+(reso.stats.atkp||0))/100+m.atk,hp=s.hp+s.baseHp*(reso.stats.hpp||0)/100,em=s.em+m.em+(reso.stats.em||0);
+  const eff=c.sc==='hp'?hp/18:c.sc==='def'?s.def*.85:c.sc==='em'?atk*.5+em*1.4:atk;
+  const mult=a==='E'?c.sk*TAL[clamp(b.te,1,13)-1]:a==='Q'?c.bu*TAL[clamp(b.tq,1,13)-1]:c.na*TAL[clamp(b.tn,1,13)-1];
+  const phys=c.sets[0]==='pale';
+  const bonus=1+((phys?s.phys:s.dmg)+(a==='E'?s.skill:a==='Q'?s.burst:s.na)+m.dmg+(a==='N'?m.na:0)+(reso.stats.dmg||0))/100;
+  const cr=clamp((s.cr+(reso.stats.cr||0))/100,0,1),crit=1+cr*s.cd/100;
+  const r=foeRes-m.shred,resM=r<0?1-r/200:1-r/100,defM=(b.lvl*1+100)/(+b.lvl+100+foeLvl+100);
+  let [amp,ampName]=ampFor(c,els,em);if(amp>1)amp*=1+s.react*.4/100;
+  let d=eff*mult/100*bonus*crit*resM*defM*amp;
+  if(a==='N'&&!c.roles.includes('M'))d*=.6;
+  if(a==='Q'){const need=Math.max(100,c.er-((reso.list.join().includes('Электро'))?10:0));if(s.er<need-1){d*=Math.max(.6,s.er/need);warn.add(`${b.name}: восстановления энергии ${Math.round(s.er)}%, а нужно около ${need}% — взрыв может быть не готов.`)}}
+  byChar[i]+=d;steps.push({i,a,d,amp:ampName,buffs:[...seen].map(k=>SETS[k]?SETS[k][0]:k),t});
+  t+=a==='N'&&!c.roles.includes('M')?1.5:ACT[a][1];
+ });
+ const time=Math.max(t+rot.reduce((n,x,k)=>n+(k&&rot[k-1][0]!==x[0]?.3:0),0),15);
+ const rx=[];res.forEach(r=>{let best=-1,v=0;builds.forEach((b,i)=>{const e=info(b.name).el;if(r.trig.includes(e)&&rot.some(x=>x[0]===i)){const em=S[i].em;const d=1446*r.coef*(1+16*em/(em+2000)+(S[i].react+every.reduce((n,x)=>Math.max(n,x.react||0),0))/100);if(d>v){v=d;best=i}}});
+  if(best>=0){const shred=every.reduce((n,x)=>Math.max(n,x.shred||0),0),rr=foeRes-shred,d=v*r.hits*(rr<0?1-rr/200:1-rr/100);rx.push({name:r.name,d,i:best,why:r.why})}});
+ /* только самая сильная из реакций идёт полностью, остальные наполовину */
+ rx.sort((a,b)=>b.d-a.d).forEach((r,k)=>{if(k)r.d*=.5;byChar[r.i]+=r.d});
+ const total=byChar.reduce((a,b)=>a+b,0);
+ return{total,dps:total/time,time,steps,byChar,rx,warn:[...warn],reso:reso.list,S}}
+
+function pickCarry(builds){let best=0,score=-1;builds.forEach((b,i)=>{const c=info(b.name),r=simulate([b],defaultRotationBlock(0,b,0));const v=r.total*(c.roles[0]==='M'?3:c.roles.includes('M')?1.6:.5);if(v>score){score=v;best=i}});return best}
+function permutations(a){return a.length<2?[a]:a.flatMap((x,i)=>permutations([...a.slice(0,i),...a.slice(i+1)]).map(p=>[x,...p]))}
+function autoRotation(builds,opt){
+ const carry=pickCarry(builds),others=builds.map((_,i)=>i).filter(i=>i!==carry);
+ /* привычный порядок: щит и лечение, урон из кармана, усиления */
+ const pr=i=>{const c=info(builds[i].name),n=builds[i].name;if(n==='Беннет')return 5;if(c.sets[0]==='vv')return 4;if(c.roles.includes('B'))return 3;if(c.roles.includes('S'))return 2;return 1};
+ others.sort((a,b)=>pr(a)-pr(b));
+ let best=null,bv=-1;
+ permutations(others).forEach(p=>{const rot=[...p,carry].flatMap(i=>defaultRotationBlock(i,builds[i],carry));const v=simulate(builds,rot,opt).total;if(v>bv*1.001){bv=v;best=rot}});
+ return{rot:best,carry}}
+const soloScore=b=>simulate([b],[[0,'E'],[0,'Q'],[0,'N'],[0,'N']]).total;
+
+/* ---------- советы ---------- */
+function artifactTips(b){
+ const c=info(b.name),s=stats(b),tips=[],sc={atk:'atkp',hp:'hpp',def:'defp',em:'em'}[c.sc],cnt=setCounts(b);
+ const want=c.sets[0];
+ if((cnt[want]||0)<4)tips.push(`Набор: лучше 4 части «${SETS[want][0]}»${c.sets[1]?` (замена — «${SETS[c.sets[1]][0]}»)`:''}. Сейчас таких частей: ${cnt[want]||0}.`);
+ b.arts.forEach((a,k)=>{const [slot,label]=SLOTS[k];if(!a){tips.push(`${label}: пусто.`);return}
+  const rec=recMain(c,slot),crit=(slot==='circlet'&&c.circ==='crit');
+  if(k>1&&a.main!==rec&&!(crit&&(a.main==='cr'||a.main==='cd')))tips.push(`${label}: замени основной стат «${ST[a.main]}» на «${crit?'Шанс или урон крита':ST[rec]}».`);
+  if(a.star<5)tips.push(`${label}: ${a.star}★ — при случае найди 5★.`);
+  const max=a.star==5?20:16;if(a.lvl<max)tips.push(`${label}: докачай с +${a.lvl} до +${max}.`);
+  const good=['cr','cd',sc,'er'];if(c.sc!=='em'&&c.circ!=='crit')good.push('em');
+  const filled=a.subs.filter(x=>x[1]>0);if(filled.length&&filled.filter(x=>good.includes(x[0])).length<2)tips.push(`${label}: слабые подстаты. Ищи: ${[...new Set(good)].slice(0,4).map(x=>ST[x]).join(', ')}.`)});
+ if(b.arts.every(a=>a&&a.subs.every(x=>!+x[1])))tips.push('Подстаты не заполнены. Впиши цифры из игры, и расчёт станет точнее.');
+ if(c.circ==='crit'){if(s.cr<55)tips.push(`Шанс крита ${s.cr.toFixed(0)}% маловат. Цель — 60–75%.`);if(s.cr>90)tips.push(`Шанс крита ${s.cr.toFixed(0)}% — часть уходит впустую, меняй на урон крита.`);if(s.cr>=55&&s.cd<s.cr*1.6)tips.push(`Урон крита ${s.cd.toFixed(0)}% отстаёт. Удобное соотношение — примерно 1 к 2.`)}
+ if(s.er<c.er-1)tips.push(`Восстановление энергии ${s.er.toFixed(0)}%, ориентир ${c.er}%.`);
+ return tips}
+function upgradePlan(b){
+ const c=info(b.name),base=soloScore(b),list=[],copy=()=>JSON.parse(JSON.stringify(b));
+ const tryIt=(label,fn,cost)=>{const x=copy();fn(x);const g=(soloScore(x)/base-1)*100;if(g>.3)list.push({label,g,cost})};
+ if(!b.manual){
+  if(b.lvl<90)tryIt(`Уровень персонажа ${b.lvl} → 90`,x=>{x.lvl=90;x.asc=6},'опыт и боссы');
+  if(b.weapon.lvl<90)tryIt(`Оружие ${b.weapon.lvl} → 90`,x=>{x.weapon.lvl=90;x.weapon.asc=6},'руда');
+  if(b.arts.some(a=>a&&a.lvl<(a.star==5?20:16)))tryIt('Докачать все артефакты',x=>x.arts.forEach(a=>a&&(a.lvl=a.star==5?20:16)),'опыт артефактов');
+  tryIt('Поставить рекомендованные основные статы',x=>x.arts.forEach((a,k)=>{if(a&&k>1&&!(c.circ==='crit'&&k===4&&a.main==='cd'))a.main=recMain(c,SLOTS[k][0])}),'фарм подземелья');
+  tryIt(`Собрать 4 части «${SETS[c.sets[0]][0]}»`,x=>x.arts.forEach(a=>a&&(a.set=c.sets[0])),'фарм подземелья')}
+ for(const [k,l] of [['tn','обычной атаки'],['te','навыка'],['tq','взрыва']])if(b[k]<10)tryIt(`Талант ${l} ${b[k]} → ${Math.min(10,+b[k]+2)}`,x=>x[k]=Math.min(10,+x[k]+2),'книги таланта');
+ return list.sort((a,b)=>b.g-a.g)}
+
+const KEY='sanya-genshin-v1';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const fmt=n=>Math.round(n).toLocaleString('ru-RU');
+const pct=(a,b)=>b?((a/b-1)*100):0;
+const delta=(a,b)=>{const p=pct(a,b);return Math.abs(p)<.05?'<span class="dim">без изменений</span>':`<span class="${p>0?'good':'bad'}">${p>0?'▲ +':'▼ '}${p.toFixed(1)}%</span>`};
+const THEMES=[['space','Космос',['#05070f','#2f8cff','#7ac943']],['dawn','Рассвет',['#2a1b4a','#ff6f91','#ffb35c']],['sakura','Сакура',['#fbd9e5','#d9487a','#b9d98a']],['parch','Пергамент',['#f3e2b8','#7a4a12','#2f6b5a']],['mlight','Ч/б светлая',['#fff','#999','#111']],['mdark','Ч/б тёмная',['#000','#777','#fff']],['blight','Беж светлая',['#f6eee2','#a47551','#6f4e37']],['bdark','Беж тёмная',['#17100c','#a9744f','#d9b48a']]];
+const fresh=()=>({v:1,theme:'space',chars:{},avatars:{},teams:[],custom:[],detail:false,foe:{lvl:100,res:10}});
+let D=fresh(),UI={tab:'chars',edit:null,draft:null,team:null,q:'',el:'',adding:false};
+
+function normalize(o){
+ const d=fresh();if(!o||typeof o!=='object')return d;
+ d.theme=THEMES.some(t=>t[0]===o.theme)?o.theme:'space';d.detail=!!o.detail;
+ if(o.foe)d.foe={lvl:clamp(o.foe.lvl,1,120),res:clamp(o.foe.res,-100,90)};
+ d.custom=(Array.isArray(o.custom)?o.custom:[]).filter(c=>c&&c.name&&EL[c.el]&&WT[c.w]&&!CHARS.some(x=>x.name===c.name));
+ d.custom=d.custom.map(c=>{const sc=['atk','hp','def','em'].includes(c.sc)?c.sc:'atk';return{name:String(c.name).slice(0,30),el:c.el,w:c.w,star:5,roles:ROLE[c.roles]?c.roles:'M',sc,sets:['gladiator','noblesse'],sands:sc==='em'?'em':sc+'p',gob:'dmg',circ:'crit',er:140,sk:600,bu:900,na:400}});
+ CUSTOM=d.custom;
+ for(const [n,b] of Object.entries(o.chars||{}))if(info(n)&&b&&Array.isArray(b.arts)&&b.weapon){
+  const x={...newBuild(n),...b,name:n};x.final=x.final||{};
+  for(const k of ['lvl','asc','cons','tn','te','tq'])x[k]=+x[k]||0;
+  for(const k of ['lvl','asc','ref','atk','val'])x.weapon[k]=+x.weapon[k]||0;if(!ST[x.weapon.sub])x.weapon.sub='atkp';
+  x.arts=SLOTS.map((s,i)=>{const a=x.arts[i];if(!a)return null;return{star:a.star==4?4:5,lvl:clamp(a.lvl,0,20),set:SETS[a.set]?a.set:'other',main:ST[a.main]?a.main:s[2][0],subs:[0,1,2,3].map(j=>{const p=(a.subs||[])[j]||[];return[ST[p[0]]?p[0]:'cr',+p[1]||0]})}});
+  d.chars[n]=x}
+ for(const [n,v] of Object.entries(o.avatars||{}))if(typeof v==='string'&&/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(v))d.avatars[n]=v;
+ d.teams=(Array.isArray(o.teams)?o.teams:[]).map(t=>{const members=(t.members||[]).filter(n=>d.chars[n]).slice(0,4);
+  const ok=Array.isArray(t.rot)&&members.length===(t.members||[]).length&&t.rot.every(r=>Array.isArray(r)&&Number.isInteger(r[0])&&r[0]>=0&&r[0]<members.length&&ACT[r[1]]);
+  return{id:String(t.id||Date.now()+Math.random()).replace(/[^\w.]/g,''),name:String(t.name||'Отряд').slice(0,40),members,rot:ok&&t.rot.length?t.rot:null}});
+ return d}
+function load(){try{const r=localStorage.getItem(KEY);if(r)D=normalize(JSON.parse(r))}catch(e){setTimeout(()=>toast('Не получилось прочитать сохранение'),500)}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){toast('Браузер не дал сохранить! Скачай резервную копию.')}}
+let tt;function toast(m){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';document.body.append(t)}t.textContent=m;t.hidden=false;t.style.display='';clearTimeout(tt);tt=setTimeout(()=>t.remove(),2600)}
+
+const av=(n,s='')=>{const c=info(n);return `<span class="av ${s}" style="--el:${EL[c.el][1]}">${D.avatars[n]?`<img src="${D.avatars[n]}" alt="">`:esc(n.startsWith('Путешественник')?'ГГ':n.slice(0,2))}</span>`};
+const opts=(list,cur)=>list.map(([v,l])=>`<option value="${esc(v)}"${v==cur?' selected':''}>${esc(l)}</option>`).join('');
+const field=(label,path,val,min,max,step=1)=>`<label>${label}<input type="number" inputmode="decimal" data-f="${path}" value="${esc(val)}" min="${min}" max="${max}" step="${step}"></label>`;
+const sel=(label,path,list,cur)=>`<label>${label}<select data-f="${path}">${opts(list,cur)}</select></label>`;
+
+/* ---------- экраны ---------- */
+function vChars(){
+ if(UI.edit)return vEdit();
+ const mine=Object.keys(D.chars);
+ const all=[...CHARS,...CUSTOM];
+ const list=(UI.adding?all:all.filter(c=>D.chars[c.name])).filter(c=>(!UI.el||c.el===UI.el)&&c.name.toLowerCase().includes(UI.q.toLowerCase()));
+ return `<header class="hero"><h1>БУДЬ<br>СВЕТОМ</h1><p>Отряды, сборки и ротации. А Саня подскажет, где светить ярче.</p></header>
+ <section class="card"><div class="row" style="margin-bottom:8px"><button class="${UI.adding?'':'on'}" data-a="mine">Мои (${mine.length})</button><button class="${UI.adding?'on':''}" data-a="all">Все (${all.length})</button></div>
+ <input id="q" placeholder="Поиск по имени" value="${esc(UI.q)}" aria-label="Поиск">
+ <div class="row" style="margin:8px 0"><button class="sm ${UI.el?'':'on'}" data-a="el" data-v="">Все</button>${Object.entries(EL).map(([k,[n,col]])=>`<button class="sm ${UI.el===k?'on':''}" data-a="el" data-v="${k}" style="border-color:${col}">${n}</button>`).join('')}</div>
+ <div class="grid" id="grid">${gridHtml(list)}</div></section>
+ ${UI.adding?`<details class="card"><summary>Нет персонажа в списке? Создать своего</summary><div class="g2" style="margin-top:8px"><label>Имя<input id="cn" maxlength="30"></label><label>Стихия<select id="ce">${opts(Object.entries(EL).map(([k,v])=>[k,v[0]]))}</select></label><label>Оружие<select id="cw">${opts(Object.entries(WT))}</select></label><label>Роль<select id="cr">${opts(Object.entries(ROLE))}</select></label><label>Урон от<select id="cs">${opts([['atk','силы атаки'],['hp','HP'],['def','защиты'],['em','мастерства']])}</select></label></div><button class="pri" data-a="custom" style="margin-top:8px">Создать</button></details>`:''}`}
+function gridHtml(list){return list.map(c=>`<button class="ch fade" data-a="open" data-v="${esc(c.name)}">${av(c.name)}<span>${esc(c.name)}</span><span class="dim">${SOON.includes(c.name)?'скоро · 7.3':D.chars[c.name]?'ур. '+D.chars[c.name].lvl:'★'.repeat(c.star)}</span></button>`).join('')||`<p class="dim" style="grid-column:1/-1">${UI.adding?'Никого не нашлось.':'Пока пусто. Нажми «Все» и выбери первого персонажа.'}</p>`}
+
+function vEdit(){
+ const b=UI.draft,c=info(b.name),isNew=!D.chars[b.name],old=D.chars[b.name];
+ const weps=WEAPONS.filter(w=>w.t===c.w).map(w=>[w.name,`${w.name} ${w.star}★`]);weps.push(['Другое оружие','Другое оружие']);
+ return `<div class="row" style="margin-bottom:10px"><button data-a="back">◀ Назад</button><span class="grow"></span><button class="pri" data-a="saveChar">${isNew?'Добавить':'Сохранить'}</button></div>
+ <section class="card fade"><div class="row">${av(b.name)}<div class="grow"><h2>${esc(b.name)}</h2><span class="tag" style="border-color:${EL[c.el][1]}">${EL[c.el][0]}</span> <span class="tag">${WT[c.w]}</span> <span class="tag">${[...c.roles].map(r=>ROLE[r]).join(', ')}</span></div></div>
+ ${SOON.includes(b.name)?'<p class="bad">Ещё не вышел(ла): цифры и сборка здесь — предположение.</p>':NEWK.includes(b.name)?'<p class="dim">Новый персонаж: расчёт особенно приблизительный.</p>':''}
+ <div class="row" style="margin-top:8px"><label class="btn sm">Загрузить аватар<input type="file" accept="image/*" id="avfile" hidden></label>${D.avatars[b.name]?'<button class="sm" data-a="delav">Убрать</button>':''}</div></section>
+ <section class="card" id="live">${liveHtml()}</section>
+ <section class="card"><h2>Персонаж</h2><div class="g3">${field('Уровень','lvl',b.lvl,1,100)}${field('Возвышение','asc',b.asc,0,6)}${field('Созвездия','cons',b.cons,0,6)}${field('Атака','tn',b.tn,1,13)}${field('Навык','te',b.te,1,13)}${field('Взрыв','tq',b.tq,1,13)}</div><p class="dim">Созвездия сохраняются, но в расчёт урона не входят.</p></section>
+ <section class="card"><h2>Оружие</h2>${sel('Название','weapon.name',weps,b.weapon.name)}
+ <div class="g3" style="margin-top:8px">${field('Уровень','weapon.lvl',b.weapon.lvl,1,90)}${field('Возвышение','weapon.asc',b.weapon.asc,0,6)}${field('Пробуждение','weapon.ref',b.weapon.ref,1,5)}</div>
+ <h3>Цифры на 90 уровне (можно поправить)</h3><div class="g3">${field('Базовая атака','weapon.atk',b.weapon.atk,1,800)}${sel('Доп. стат','weapon.sub',['atkp','hpp','defp','em','er','cr','cd','phys'].map(k=>[k,ST[k]]),b.weapon.sub)}${field('Значение','weapon.val',b.weapon.val,0,400,.1)}</div>
+ ${WEST.includes(b.weapon.name)?'<p class="bad">Это новое оружие: цифры взяты наугад по образцу похожих. Обязательно впиши свои из игры.</p>':'<p class="dim">Сверь цифры с игрой. Пассивка учтена упрощённо.</p>'}</section>
+ <section class="card"><h2>Артефакты</h2>
+ <div class="row" style="margin-bottom:8px"><button class="sm" data-a="fillset">Весь набор: ${esc(SETS[c.sets[0]][0])}</button></div>
+ ${SLOTS.map(([s,label,mains],i)=>{const a=b.arts[i];if(!a)return `<button data-a="addart" data-v="${i}">+ ${label}</button> `;return `<details ${UI.open===i?'open':''} data-d="${i}"><summary><b>${label}</b> · ${a.star}★ +${a.lvl} · ${ST[a.main]}</summary>
+  ${sel('Набор',`arts.${i}.set`,Object.entries(SETS).map(([k,v])=>[k,v[0]]),a.set)}
+  <div class="g3">${sel('Редкость',`arts.${i}.star`,[[5,'5★'],[4,'4★']],a.star)}${field('Уровень',`arts.${i}.lvl`,a.lvl,0,a.star==5?20:16)}${sel('Основной стат',`arts.${i}.main`,mains.map(k=>[k,ST[k]]),a.main)}</div>
+  <p class="dim">Основной стат даёт: ${mainVal(a).toFixed(1)}</p><h3>Подстаты</h3>
+  ${a.subs.map(([k,v],j)=>`<div class="g2" style="margin-bottom:6px"><select aria-label="Подстат ${j+1}" data-f="arts.${i}.subs.${j}.0">${opts(SUBS.map(x=>[x,ST[x]]),k)}</select><input type="number" inputmode="decimal" step="0.1" min="0" aria-label="Значение" data-f="arts.${i}.subs.${j}.1" value="${v||''}" placeholder="0"></div>`).join('')}
+  <button class="sm" data-a="delart" data-v="${i}">Снять</button></details>`}).join('')}</section>
+ <details class="card" ${b.manual?'open':''}><summary>Точнее: вписать итоговые статы из игры</summary><label class="row"><input type="checkbox" data-f="manual" ${b.manual?'checked':''} style="width:24px;min-height:24px"> Считать по этим цифрам</label><div class="g2">${['atk','hp','def','em','er','cr','cd','dmg'].map(k=>field(ST[k],`final.${k}`,b.final[k]??'',0,99999,.1)).join('')}</div><p class="dim">Пустые поля считаются автоматически. Пока галочка стоит, замена артефактов не меняет эти статы.</p></details>
+ ${old?'<button data-a="delChar">Удалить из моих</button>':''}`}
+function liveHtml(){
+ const b=UI.draft,s=stats(b),old=D.chars[b.name],o=old&&stats(old),now=soloScore(b);
+ const rows=['atk','hp','def','em','er','cr','cd','dmg'].map(k=>`<tr><td>${ST[k]}</td>${o?`<td class="dim">${Math.round(o[k])}</td>`:''}<td><b>${Math.round(s[k])}</b></td></tr>`).join('');
+ const teams=old?D.teams.filter(t=>t.members.includes(b.name)).map(t=>{const m=t.members.map(n=>D.chars[n]),m2=t.members.map(n=>n===b.name?b:D.chars[n]),r=t.rot||autoRotation(m,D.foe).rot;return `<p>Отряд «${esc(t.name)}»: ${fmt(simulate(m,r,D.foe).dps)} → <b>${fmt(simulate(m2,r,D.foe).dps)}</b> в сек. ${delta(simulate(m2,r,D.foe).dps,simulate(m,r,D.foe).dps)}</p>`}).join(''):'';
+ const plan=upgradePlan(b),tips=artifactTips(b);
+ return `<h2>${o?'До и после':'Итоговые статы'}</h2><table><tr><th></th>${o?'<th>Было</th>':''}<th>${o?'Стало':''}</th></tr>${rows}</table>
+ <p style="margin-top:8px">Личный урон: ${old?`${fmt(soloScore(old))} → `:''}<b>${fmt(now)}</b> ${old?delta(now,soloScore(old)):''}</p>${teams}
+ <details data-k="plan"><summary><b>План прокачки</b> (${plan.length})</summary>${plan.length?`<table>${plan.map((p,i)=>`<tr><td>${i+1}. ${esc(p.label)}<br><span class="dim">${p.cost}</span></td><td class="good">+${p.g.toFixed(1)}%</td></tr>`).join('')}</table>`:'<p class="dim">Всё важное уже сделано.</p>'}</details>
+ <details data-k="tips"><summary><b>Советы по артефактам</b> (${tips.length})</summary>${tips.length?`<ul style="padding-left:18px">${tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:'<p class="dim">Придраться не к чему.</p>'}</details>`}
+
+function vTeams(){
+ if(UI.team)return vTeam();
+ const owned=new Set(Object.keys(D.chars));
+ const sug=META.map(t=>({t,n:t.filter(x=>owned.has(x)).length})).sort((a,b)=>b.n-a.n).slice(0,6);
+ return `<section class="card fade"><h2>Мои отряды</h2>${D.teams.map(t=>`<button data-a="openTeam" data-v="${t.id}" style="width:100%;margin-bottom:8px;justify-content:flex-start;flex-wrap:wrap">${t.members.map(n=>av(n,'s')).join('')}<span>${esc(t.name)}</span></button>`).join('')||'<p class="dim">Отрядов пока нет.</p>'}<button class="pri" data-a="newTeam">+ Новый отряд</button></section>
+ <section class="card"><h2>Идеи отрядов</h2><p class="dim">Популярные связки. Сверху те, где у тебя больше всего персонажей.</p>${sug.map(({t,n})=>`<div style="margin:10px 0"><div class="row">${t.map(x=>`<span style="opacity:${owned.has(x)?1:.4}">${av(x,'s')}</span>`).join('')}</div><div class="dim">${t.join(' · ')} — есть ${n}/4</div>${n>1?`<button class="sm" data-a="useMeta" data-v="${META.indexOf(t)}">Собрать из моих</button>`:''}</div>`).join('')}</section>`}
+const curTeam=()=>D.teams.find(t=>t.id===UI.team);
+function teamData(t){const m=t.members.map(n=>D.chars[n]),auto=autoRotation(m,D.foe),rot=t.rot||auto.rot;return{m,auto,rot,r:simulate(m,rot,D.foe),ar:simulate(m,auto.rot,D.foe)}}
+function vTeam(){
+ const t=curTeam();if(!t){UI.team=null;return vTeams()}
+ const free=Object.keys(D.chars).filter(n=>!t.members.includes(n)&&!(n.startsWith('Путешественник')&&t.members.some(m=>m.startsWith('Путешественник'))));
+ const head=`<div class="row" style="margin-bottom:10px"><button data-a="backTeam">◀ Отряды</button><span class="grow"></span><button data-a="delTeam">Удалить</button></div>
+ <section class="card fade"><label>Название<input id="tname" value="${esc(t.name)}" maxlength="40"></label><div class="row" style="margin:10px 0">${t.members.map((n,i)=>`<button class="ch" data-a="kick" data-v="${i}" style="width:calc(25% - 6px);min-width:70px">${av(n)}<span>${esc(n)}</span><span class="dim">убрать</span></button>`).join('')}</div>
+ ${t.members.length<4?(free.length?`<select id="addm" aria-label="Добавить в отряд"><option value="">+ добавить персонажа</option>${opts(free.map(n=>[n,n]))}</select>`:'<p class="dim">Сначала добавь персонажей на вкладке «Герои».</p>'):''}</section>`;
+ if(!t.members.length)return head;
+ const {m,auto,rot,r,ar}=teamData(t);
+ const max=Math.max(...r.byChar,1),custom=!!t.rot;
+ return head+`<section class="card"><h2>Урон за ротацию</h2><div class="big">${fmt(r.total)}</div><p>≈ <b>${fmt(r.dps)}</b> в секунду · ${r.time.toFixed(0)} с</p>
+ ${custom?`<p>Твоя ротация против ротации Сани: ${delta(r.dps,ar.dps)}</p>`:''}
+ <div class="row"><button class="sm ${D.detail?'':'on'}" data-a="detail" data-v="0">Кратко</button><button class="sm ${D.detail?'on':''}" data-a="detail" data-v="1">Подробно</button></div>
+ ${D.detail?`<h3>Кто сколько наносит</h3>${m.map((b,i)=>`<div>${esc(b.name)} — ${fmt(r.byChar[i])}<div class="bar"><i style="width:${r.byChar[i]/max*100}%;background:${EL[info(b.name).el][1]}"></i></div></div>`).join('')}
+  <h3>Каждый шаг</h3><table>${r.steps.map((s,k)=>`<tr><td>${k+1}. ${esc(m[s.i].name)}: ${ACT[s.a][0]}${s.amp?` <span class="tag">${s.amp}</span>`:''}${s.buffs.length?`<br><span class="dim">усиления: ${esc(s.buffs.join(', '))}</span>`:''}</td><td>${fmt(s.d)}</td></tr>`).join('')}${r.rx.map(x=>`<tr><td>Реакция «${x.name}» (${esc(m[x.i].name)})</td><td>${fmt(x.d)}</td></tr>`).join('')}</table>
+  <h3>Враг</h3><div class="g2"><label>Уровень<input type="number" id="flvl" value="${D.foe.lvl}"></label><label>Сопротивление %<input type="number" id="fres" value="${D.foe.res}"></label></div>`:''}
+ <p class="dim">Это оценка для сравнения вариантов, а не точные числа из игры.</p></section>
+ <section class="card"><h2>Ротация ${custom?'(твоя)':'от Сани'}</h2>
+ <div class="flow">${flow(m,rot)}</div>
+ ${rot.map(([i,a],k)=>`<div class="step" style="--el:${EL[info(m[i].name).el][1]}">${av(m[i].name,'s')}<span class="grow">${esc(m[i].name)}<br><span class="dim">${ACT[a][0]}</span></span><button class="sm" data-a="up" data-v="${k}" aria-label="Выше">▲</button><button class="sm" data-a="down" data-v="${k}" aria-label="Ниже">▼</button><button class="sm" data-a="delstep" data-v="${k}" aria-label="Убрать">✕</button></div>`).join('')}
+ <div class="g2"><select id="sc" aria-label="Персонаж">${opts(m.map((b,i)=>[i,b.name]))}</select><select id="sa" aria-label="Действие">${opts(Object.entries(ACT).map(([k,v])=>[k,v[0]]))}</select></div>
+ <div class="row" style="margin-top:8px"><button data-a="addstep">+ Шаг</button>${custom?'<button data-a="resetRot">Вернуть ротацию Сани</button>':''}<button class="pri" data-a="explain">Объясни, Саня</button></div>
+ <p class="dim">Изменения сохраняются сами.</p>
+ ${r.reso.length?`<h3>Резонанс</h3><p>${r.reso.join('<br>')}</p>`:''}${r.warn.length?`<h3>Внимание</h3><p class="bad">${r.warn.map(esc).join('<br>')}</p>`:''}</section>`}
+function flow(m,rot){const g=[];rot.forEach(([i,a])=>{const l=g[g.length-1],x=a==='N'?'атаки':ACT[a][0].toLowerCase();if(l&&l.i===i)l.a.push(x);else g.push({i,a:[x]})});
+ return g.map(x=>{const n={};x.a.forEach(v=>n[v]=(n[v]||0)+1);return `<span style="--el:${EL[info(m[x.i].name).el][1]}"><b>${esc(m[x.i].name)}</b>: ${Object.entries(n).map(([v,c])=>c>1?`${v} ×${c}`:v).join(' → ')}</span>`}).join('▸')}
+
+function vSet(){return `<section class="card fade"><h2>Тема</h2><div class="g2">${THEMES.map(([id,n,c])=>`<button class="sw ${D.theme===id?'on':''}" data-a="theme" data-v="${id}"><b>${c.map(x=>`<i style="background:${x}"></i>`).join('')}</b>${n}</button>`).join('')}</div></section>
+ <section class="card"><h2>Резервная копия</h2><p class="dim">Всё хранится только в этом браузере. Если очистить данные сайта, они пропадут, поэтому иногда скачивай копию.</p><div class="row" style="margin-top:8px"><button class="pri" data-a="export">Скачать копию</button><label class="btn">Загрузить копию<input type="file" id="imp" accept=".json,application/json" hidden></label></div></section>
+ <section class="card"><h2>Аватарки пачкой</h2><p class="dim">Назови картинки именами персонажей («Фурина.png») и выбери все сразу.</p><label class="btn" style="margin-top:8px">Выбрать картинки<input type="file" id="bulk" accept="image/*" multiple hidden></label></section>
+ <section class="card"><h2>Как считается урон</h2><p class="dim">Это упрощённая модель. Базовые статы персонажей и множители талантов усреднены, пассивки и усиления сокращены, созвездия не учитываются. Сравнивать варианты между собой можно, сверять с цифрами на экране игры — нет. Особенно приблизительны новые персонажи и лунные и звёздные реакции.</p><p class="dim">Данные о составе героев — версия 7.2, декабрь 2026.</p></section>`}
+
+function render(anim){
+ document.documentElement.dataset.theme=D.theme;
+ const y=scrollY,app=$('#app');
+ app.innerHTML=UI.tab==='chars'?vChars():UI.tab==='teams'?vTeams():vSet();
+ if(!anim)app.querySelectorAll('.fade,.step').forEach(e=>e.style.animation='none');
+ scrollTo(0,anim?0:y);
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===UI.tab));
+ scene()}
+
+/* ---------- действия ---------- */
+const dirty=()=>UI.draft&&JSON.stringify(UI.draft)!==JSON.stringify(D.chars[UI.draft.name]||newBuild(UI.draft.name));
+const leave=()=>!dirty()||confirm('Изменения не сохранены. Выйти без сохранения?');
+const openChar=n=>{UI.tab='chars';UI.edit=n;UI.draft=JSON.parse(JSON.stringify(D.chars[n]||newBuild(n)));UI.open=null;render(true)};
+function editRot(fn){const t=curTeam(),{rot}=teamData(t),r=rot.map(x=>[...x]);fn(r);const was=teamData(t).r.dps;t.rot=r.length?r:null;save();render();const now=teamData(t).r.dps;toast(`Урон в секунду: ${fmt(was)} → ${fmt(now)}`)}
+const A={
+ tab:v=>{if(!leave())return;UI.tab=v;UI.edit=UI.draft=UI.team=null;render(true)},
+ mine:()=>{UI.adding=false;render()},all:()=>{UI.adding=true;render()},el:v=>{UI.el=v;render()},
+ open:openChar,back:()=>{if(!leave())return;UI.edit=UI.draft=null;render(true)},
+ saveChar:()=>{D.chars[UI.draft.name]=UI.draft;save();toast('Сохранено ✦');UI.edit=UI.draft=null;UI.adding=false;render(true)},
+ delChar:()=>{const n=UI.edit;if(!confirm(`Удалить ${n}?`))return;delete D.chars[n];D.teams.forEach(t=>{if(t.members.includes(n)){t.members=t.members.filter(x=>x!==n);t.rot=null}});save();UI.edit=UI.draft=null;render(true)},
+ delav:()=>{delete D.avatars[UI.edit];save();render()},
+ fillset:()=>{const s=info(UI.edit).sets[0];UI.draft.arts.forEach(a=>a&&(a.set=s));render()},
+ addart:v=>{const c=info(UI.edit);UI.draft.arts[v]={...newBuild(UI.edit).arts[v],set:c.sets[0]};UI.open=+v;render()},
+ delart:v=>{UI.draft.arts[v]=null;render()},
+ custom:()=>{const n=$('#cn').value.trim();if(!n)return toast('Впиши имя');if(info(n))return toast('Такой уже есть');const sc=$('#cs').value;
+  const c={name:n,el:$('#ce').value,w:$('#cw').value,star:5,roles:$('#cr').value,sc,sets:['gladiator','noblesse'],sands:sc==='em'?'em':sc+'p',gob:'dmg',circ:'crit',er:140,sk:600,bu:900,na:400};
+  D.custom.push(c);CUSTOM=D.custom;save();openChar(n)},
+ newTeam:()=>{const t={id:'t'+Date.now(),name:'Отряд '+(D.teams.length+1),members:[],rot:null};D.teams.push(t);UI.team=t.id;save();render(true)},
+ useMeta:v=>{const m=META[v].filter(n=>D.chars[n]);const t={id:'t'+Date.now(),name:META[v][0]+' и компания',members:m,rot:null};D.teams.push(t);UI.team=t.id;save();render(true)},
+ openTeam:v=>{UI.team=v;render(true)},backTeam:()=>{UI.team=null;render(true)},
+ delTeam:()=>{if(!confirm('Удалить отряд?'))return;D.teams=D.teams.filter(t=>t.id!==UI.team);UI.team=null;save();render(true)},
+ kick:v=>{const t=curTeam();t.members.splice(+v,1);t.rot=null;save();render()},
+ detail:v=>{D.detail=v==='1';save();render()},
+ up:v=>editRot(r=>{const k=+v;if(k>0)[r[k-1],r[k]]=[r[k],r[k-1]]}),down:v=>editRot(r=>{const k=+v;if(k<r.length-1)[r[k+1],r[k]]=[r[k],r[k+1]]}),
+ delstep:v=>editRot(r=>r.splice(+v,1)),addstep:()=>{const i=+$('#sc').value,a=$('#sa').value;editRot(r=>r.push([i,a]))},
+ resetRot:()=>{curTeam().rot=null;save();render()},
+ explain:()=>{openSanya();ask('rot')},
+ theme:v=>{D.theme=v;save();render()},
+ export:()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));a.download=`sanya-backup-${new Date().toISOString().slice(0,10)}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Копия готова — проверь «Загрузки»')},
+ sanya:()=>openSanya(),close:()=>$('#sheet').hidden=true,q:v=>ask(v),
+ send:()=>{const i=$('#ask'),t=i.value.trim();if(!t)return;i.value='';ask('text',t)}
+};
+function shrink(file){return new Promise((ok,no)=>{const img=new Image(),u=URL.createObjectURL(file);img.onload=()=>{const c=document.createElement('canvas');c.width=c.height=72;const s=Math.min(img.width,img.height);c.getContext('2d').drawImage(img,(img.width-s)/2,(img.height-s)/4,s,s,0,0,72,72);URL.revokeObjectURL(u);ok(c.toDataURL('image/png'))};img.onerror=no;img.src=u})}
+document.addEventListener('click',e=>{if(e.target.id==='sheet'){A.close();return}const b=e.target.closest('[data-a]');if(b)A[b.dataset.a](b.dataset.v)});
+document.addEventListener('toggle',e=>{const d=e.target.dataset&&e.target.dataset.d;if(d!=null&&e.target.open)UI.open=+d},true);
+document.addEventListener('input',e=>{if(e.target.id==='q'){UI.q=e.target.value;const all=[...CHARS,...CUSTOM];$('#grid').innerHTML=gridHtml((UI.adding?all:all.filter(c=>D.chars[c.name])).filter(c=>(!UI.el||c.el===UI.el)&&c.name.toLowerCase().includes(UI.q.toLowerCase())))}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='ask')A.send();if(e.key==='Escape')A.close()});
+document.addEventListener('change',async e=>{
+ const el=e.target,f=el.dataset.f;
+ if(f&&UI.draft){const path=f.split('.');let o=UI.draft;path.slice(0,-1).forEach(k=>o=o[k]);const k=path[path.length-1];
+  let v=el.type==='checkbox'?el.checked:el.value;
+  if(el.type==='number'){v=v===''?(path[0]==='final'?'':0):clamp(v,+el.min,el.max===''?1e9:+el.max);el.value=v}else if(k==='star')v=+v;
+  o[k]=v;
+  if(f==='weapon.name'){const w=WEAPONS.find(w=>w.name===v&&w.t===info(UI.edit).w);if(w)Object.assign(UI.draft.weapon,{atk:w.atk,val:w.val,sub:w.sub});render()}
+  else if(path[0]==='arts'&&(k==='star'||k==='main'||k==='lvl')){if(k==='star'&&v===4)o.lvl=Math.min(o.lvl,16);render()}
+  else{const open=[...document.querySelectorAll('#live details[open]')].map(d=>d.dataset.k);$('#live').innerHTML=liveHtml();open.forEach(x=>$(`#live [data-k="${x}"]`).open=true)}
+  return}
+ if(el.id==='tname'){curTeam().name=el.value.trim()||'Отряд';save()}
+ if(el.id==='addm'&&el.value){const t=curTeam();t.members.push(el.value);t.rot=null;save();render()}
+ if(el.id==='flvl'){D.foe.lvl=clamp(el.value,1,120);save();render()}
+ if(el.id==='fres'){D.foe.res=clamp(el.value,-100,90);save();render()}
+ if(el.id==='avfile'&&el.files[0]){try{D.avatars[UI.edit]=await shrink(el.files[0]);save();render()}catch(x){toast('Не получилось открыть картинку')}}
+ if(el.id==='bulk'){let n=0;for(const file of el.files){const name=file.name.replace(/\.[^.]+$/,'').normalize('NFC').trim().toLowerCase(),c=[...CHARS,...CUSTOM].find(c=>c.name.toLowerCase()===name);if(c){try{D.avatars[c.name]=await shrink(file);n++}catch(x){}}}save();render();toast(`Добавлено аватарок: ${n} из ${el.files.length}`)}
+ if(el.id==='imp'&&el.files[0]){try{const o=JSON.parse(await el.files[0].text());if(!o||o.v!==1||typeof o.chars!=='object')throw 0;if(confirm('Заменить текущие данные копией?')){D=normalize(o);save();render(true);toast('Копия загружена ✦')}}catch(x){toast('Это не похоже на копию из приложения')}el.value=''}
+});
+
+/* ---------- Саня ---------- */
+const SPRITE=['....y......y....','.....k....k.....','......kkkk......','.www.kssssk.www.','wwwwkssssssk wwww'.replace(' ',''),'wwwwkskssksk wwww'.replace(' ',''),'.wwwkskssksk www.'.replace(' ',''),'..wwkrssssrk ww..'.replace(' ',''),'....kssmmssk....','.....kkkkkk.....','....kjjjjjjk....','....kjjyyjjk....','.....kyyyyk.....','.....yyyyyy.....','......yyyy......'];
+const PAL={k:'#1b1430',s:'#ffd9b8',w:'#bfe6ffcc',y:'#ffe45c',r:'#ff9a9a',m:'#a8434f',j:'#5aa83a'};
+const sprite=size=>`<svg viewBox="0 0 16 15" width="${size}" height="${size*15/16}" shape-rendering="crispEdges" aria-hidden="true">${SPRITE.map((r,y)=>[...r.slice(0,16)].map((c,x)=>PAL[c]?`<rect x="${x}" y="${y}" width="1" height="1" fill="${PAL[c]}"/>`:'').join('')).join('')}</svg>`;
+const pick=a=>a[Math.random()*a.length|0];
+const JOKES=['Паймон просила передать, что она не запасной помощник. Это я основной.','Крит не выпал? Это враг не заслужил.','Смола копится, пока ты это читаешь. Просто напоминаю.','Артефакт с тремя подстатами в защиту — это не провал. Это характер.','Где другие резки — будь светом. И пиро-уроном.'];
+const WORDS={'ротац':'Ротация — это порядок действий по кругу: сначала усиления, потом главный урон, пока они действуют.','крит':'Крит — удачный удар с большим уроном. Шанс решает, как часто, урон крита — насколько сильно. Удобно держать 1 к 2.','энерг':'Восстановление энергии показывает, как быстро заряжается взрыв стихии. Не хватает — взрыв не готов к началу круга.','мастерств':'Мастерство стихий усиливает реакции: Пар, Таяние, Вегетацию, Рассеивание и другие.','реакц':'Реакция — это когда на враге встречаются две стихии. Пар и Таяние умножают удар, остальные наносят свой урон.','резонанс':'Резонанс — бонус за двух персонажей одной стихии в отряде.','лунн':'Лунные реакции запускаются с персонажами Нод-Края: усиленные версии Заряда, Цветения и Кристаллизации.','звезд':'Звёздные реакции пришли со Снежной: Крио + Электро даёт Звёздный проводник, Анемо + Крио — Звёздное рассеивание.'};
+function openSanya(){$('#sheet').hidden=false;$('#bubble').hidden=true;if(!$('#chat').children.length)say(`Привет! Я Саня: наполовину светлячок, наполовину калькулятор. Спрашивай кнопками или напиши имя персонажа.`)}
+function say(html,me){const d=document.createElement('div');d.className='msg'+(me?' me':'');d.innerHTML=html;$('#chat').append(d);$('#chat').scrollTop=me?1e9:d.offsetTop-$('#chat').offsetTop-10}
+const ul=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+const context=()=>({name:UI.draft?.name,team:curTeam()?.members.length?curTeam():D.teams.find(t=>t.members.length)});
+function aboutBuild(n){const c=info(n),b=UI.draft?.name===n?UI.draft:D.chars[n];
+ let h=`<b>${esc(n)}</b>: ${[...c.roles].map(r=>ROLE[r].toLowerCase()).join(', ')}. Урон и польза растут от: ${{atk:'силы атаки',hp:'HP',def:'защиты',em:'мастерства стихий'}[c.sc]}.${ul([`Набор: ${c.sets.map(s=>SETS[s][0]).join(' или ')}`,`Часы / кубок / корона: ${ST[c.sands]} / ${ST[c.gob]} / ${c.circ==='crit'?'крит':ST[c.circ]}`,`Восстановление энергии: около ${c.er}%`,`Таланты в первую очередь: ${[['обычная атака',c.na*(c.roles.includes('M')?3:.5)],['навык',c.sk],['взрыв',c.bu]].sort((a,b)=>b[1]-a[1]).slice(0,2).map(x=>x[0]).join(', затем ')}`])}`;
+ if(b){const t=artifactTips(b);h+=t.length?`У тебя я бы поправил:${ul(t.slice(0,5).map(esc))}`:'Сборка отличная. Мне даже нечего ворчать.'}else h+='Добавь персонажа, и я разберу именно твою сборку.';
+ return h+(NEWK.includes(n)?'<br><span class="dim">Персонаж новый, советы могут быстро устареть.</span>':'')}
+function aboutRot(t){const {m,rot,r,ar,auto}=teamData(t),carry=m[auto.carry].name;
+ const why=[];const seen=new Set();rot.forEach(([i,a])=>{const b=m[i],key=i;if(seen.has(key))return;seen.add(key);const c=info(b.name),bf=teamBuffs(b,r.S[i]);
+  let w=i===auto.carry?'главный урон. Выходит, когда усиления уже висят':bf.length?'усиливает отряд'+(bf[0].shred?' и снижает сопротивление врагов':'')+`, эффект держится около ${Math.max(...bf.map(x=>x.dur))} с`:c.roles.includes('S')?'ставит урон, который продолжает работать после смены персонажа':c.roles.includes('T')?'ставит щит, чтобы тебя не сбивали':c.roles.includes('H')?'лечит отряд':'добавляет урон';
+  why.push(`<b>${esc(b.name)}</b> — ${w}.`)});
+ const tips=[];if(!m.some(b=>/[HT]/.test(info(b.name).roles)))tips.push('Нет ни лечения, ни щита. Смело, но больно.');if(m.length<4)tips.push(`В отряде ${m.length} из 4 — есть свободное место.`);
+ if(t.rot){const p=pct(r.dps,ar.dps);tips.push(Math.abs(p)<.5?'Твои правки почти не изменили урон — играй как удобнее.':p>0?`Твоя ротация сильнее моей на ${p.toFixed(1)}%. Записываю в блокнот.`:`Твоя ротация слабее моей на ${(-p).toFixed(1)}%. Проверь, что усиления стоят раньше главного урона.`)}
+ const rx=reactions(m),els=new Set(m.map(b=>info(b.name).el));
+ m.forEach((b,i)=>{const [k,n]=ampFor(info(b.name),els,r.S[i].em);if(k>1)rx.push({name:n,why:`${esc(b.name)} усиливает свои удары этой реакцией: важен порядок — вторая стихия должна уже висеть на враге.`})});
+ return `<b>${esc(t.name)}</b>. Порядок:<div class="flow">${flow(m,rot)}</div>Почему так:${ul(why)}${rx.length?`Реакции:${ul(rx.map(x=>`<b>${x.name}.</b> ${x.why}`))}`:'Реакций нет: все бьют сами по себе.'}Итог: около <b>${fmt(r.dps)}</b> урона в секунду. Повтори круг, когда откатятся навыки.${tips.concat(r.warn.map(esc)).length?ul(tips.concat(r.warn.map(esc))):''}`}
+function ask(kind,text){
+ const {name,team}=context(),labels={build:'Разбери сборку',rot:'Объясни ротацию',plan:'Что качать?',dmg:'Что с уроном?',joke:'Пошути'};
+ say(esc(text||labels[kind]),true);
+ if(kind==='joke')return say(pick(JOKES));
+ if(kind==='text'){const low=text.toLowerCase().replace(/ё/g,'е');
+  const found=[...CHARS,...CUSTOM].filter(c=>low.includes(c.name.toLowerCase().replace(/ё/g,'е')))[0];
+  if(found)return say(aboutBuild(found.name));
+  const w=Object.keys(WORDS).find(k=>low.includes(k));
+  if(/кача|прокач/.test(low))return ask2('plan',name,team);
+  if(w)return say(WORDS[w]);
+  if(/отряд/.test(low))return ask2('rot',name,team);
+  return say('Тут мой маленький фонарик не справился. Я понимаю имена персонажей и слова: ротация, крит, энергия, мастерство, реакции, резонанс, лунные, звёздные, прокачка, отряд.')}
+ ask2(kind,name,team)}
+function ask2(kind,name,team){
+ const need='Открой персонажа на вкладке «Герои» или напиши его имя.';
+ if(kind==='build'){if(name)return say(aboutBuild(name));const n=Object.keys(D.chars);return say(n.length?n.slice(0,3).map(aboutBuild).join('<hr>'):need)}
+ if(kind==='rot')return say(team?aboutRot(team):'Сначала собери отряд на вкладке «Отряды», а ротацию я придумаю сам.');
+ if(kind==='plan'){const names=name?[name]:team?team.members:Object.keys(D.chars);if(!names.length)return say(need);
+  const all=names.flatMap(n=>upgradePlan(name===n?UI.draft:D.chars[n]).map(p=>({...p,n}))).sort((a,b)=>b.g-a.g).slice(0,6);
+  return say(all.length?`Самое выгодное сейчас (прирост личного урона):${ul(all.map(p=>`<b>${esc(p.n)}</b>: ${esc(p.label)} — <span class="good">+${p.g.toFixed(1)}%</span>`))}`:'По урону качать почти нечего. Можно идти ловить крабов.')}
+ if(kind==='dmg'){if(!team)return say('Нужен отряд — тогда посчитаю.');const {m,r}=teamData(team),top=r.byChar.indexOf(Math.max(...r.byChar));
+  return say(`«${esc(team.name)}»: ${fmt(r.total)} за круг, ${fmt(r.dps)} в секунду. Больше всех даёт <b>${esc(m[top].name)}</b> (${Math.round(r.byChar[top]/r.total*100)}%) — его артефакты окупаются первыми.${r.warn.length?ul(r.warn.map(esc)):''}<br><span class="dim">Это оценка, а не обещание.</span>`)}}
+function hint(){const t=!Object.keys(D.chars).length?'Начни с кнопки «Все» — выбери своих героев!':!D.teams.length?'Теперь соберём отряд?':pick(['Нажми на меня — разберу ротацию.','Не забудь про резервную копию ✦',...JOKES.slice(0,2)]);const b=$('#bubble');b.textContent=t;b.hidden=false;setTimeout(()=>b.hidden=true,5000)}
+
+/* ---------- пиксельный пейзаж ---------- */
+let sk='';
+function scene(){
+ const c=$('#scene'),W=120,H=Math.max(160,Math.round(W*innerHeight/Math.max(innerWidth,1))),key=D.theme+H;if(sk===key)return;sk=key;
+ c.width=W;c.height=Math.min(H,280);const h=c.height,x=c.getContext('2d'),css=getComputedStyle(document.documentElement),v=n=>css.getPropertyValue('--'+n).trim();
+ let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ const px=(a,b,col,al=1,w=1,hh=1)=>{x.globalAlpha=al;x.fillStyle=col;x.fillRect(a,b,w,hh)};
+ const hor=Math.round(h*.7);
+ px(0,0,v('sky1'),1,W,h);for(let y=0;y<hor;y++)px(0,y,v('sky2'),Math.pow(y/hor,2)*.8,W,1);
+ for(let i=0;i<90;i++)px(rnd()*W|0,rnd()*hor|0,v('star'),.25+rnd()*.6);
+ const cx=W*1.55,cy=hor+h*.12,R=h*.72;
+ for(let y=0;y<hor;y++)for(let a=0;a<W;a++){const d=Math.hypot(a-cx,y-cy);if(d<R){px(a,y,v('planet'),1);const n=Math.sin(a*.31+Math.sin(y*.17)*3)+Math.sin(y*.23+a*.11);if(n>.6&&rnd()<.6)px(a,y,v('cloud'),.55);else if((a+y)%2)px(a,y,v('sky1'),.18);if(R-d<5)px(a,y,v('glow'),1-(R-d)/5)}else if(d<R+7&&(a+y)%2)px(a,y,v('glow'),1-(d-R)/7)}
+ for(let y=hor;y<h;y++){const k=(y-hor)/(h-hor);for(let a=0;a<W;a++){px(a,y,v('g2'),1);px(a,y,v('g3'),Math.min(1,k*1.5));if(rnd()<.28*(1-k*.6))px(a,y,v('g1'),(1-k)*.8);const dd=Math.hypot((a-64)/30,(y-hor-5)/8);if(dd<1&&(a+y)%2)px(a,y,v('g1'),1-dd)}}
+ px(64,hor-4,'#10140c',1,2,7);px(64,hor-6,'#10140c',1,2,2);x.globalAlpha=1}
+addEventListener('resize',()=>{clearTimeout(scene.t);scene.t=setTimeout(scene,250)});
+
+load();
+$('#sanya').innerHTML=sprite(64);$('#face').innerHTML=sprite(40);
+render(true);setTimeout(hint,900);
+
+</script>
+</body>
+</html>
